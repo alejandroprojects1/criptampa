@@ -14,7 +14,7 @@ Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na fol
 
 **No papel:**
 
-1. Imprima a apostila em tamanho real (100%).
+1. Imprima a apostila em tamanho real (100%). A capa é colorida; para economizar tinta, imprima a partir da página 2.
 2. Cole os adesivos nas tampinhas. A cor da tampinha não importa. No jogo das letras, use os adesivos impressos: letra escrita à mão ainda falha.
 3. Abra o aplicativo (`index.html`) e toque em **Ler a folha**. Ele reconhece sozinho o jogo e a fase.
 
@@ -61,7 +61,7 @@ Precisa de `bpy` (Blender) e Python 3.13: `sh imagens/tudo.sh PASTA`. O logotipo
 
 Precisa de `jax optax numpy opencv-python-headless pillow fonttools brotli`. Na pasta `TRAB` ficam:
 
-- as folhas: `pdftoppm -r 150 -f 4 -l 10 -png apostila-numeros.pdf TRAB/pg` e `... apostila-letras.pdf TRAB/pgc`;
+- as folhas: `pdftoppm -r 150 -f 5 -l 11 -png apostila-numeros.pdf TRAB/pg` e `... apostila-letras.pdf TRAB/pgc`;
 - `fredoka-700.ttf` e `gabarito-700.ttf`;
 - `node_modules/mnist` (números à mão) e `maos/*.ttf` (fontes de letra de mão).
 

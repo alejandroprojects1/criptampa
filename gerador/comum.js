@@ -40,8 +40,24 @@ footer{position:absolute;left:28mm;right:28mm;top:281mm;display:flex;align-items
 .todas p{color:${CINZA};text-align:center;margin-top:1mm}
 .g{display:grid;grid-template-columns:52mm 1fr 38mm;align-items:center;gap:4mm;padding:4.500mm 0;border-bottom:.3mm solid #d9dde0}.g span{color:${CINZA}}.g h2{font:800 9mm/1 Gabarito;margin:1mm 0 0}.g p{color:${CINZA};line-height:1.25}.gp{display:flex;gap:5mm}.gp div{text-align:center}.gp b{color:${CINZA}}.pg{font:800 9mm/1 Gabarito;letter-spacing:.3mm}`;
 
+/* ---------- visual: cada mundo tem a sua cor. A capa é colorida; as folhas ficam brancas, com uma faixa fina de serrilha ---------- */
+// mu: cor cheia, mt: texto sobre ela, mx: a mesma cor para texto no branco, mf: fundo bem claro
+const MUNDOS = { p: { nome: 'Números', sub: 'Cada letra vira duas tampinhas: linha e coluna.', mu: '#d2500a', mu2: '#bb4204', mt: '#fff', mx: '#c94a06', mf: '#fdf0e8', hero: 'hero', t: '73K9' }, c: { nome: 'Letras', sub: 'A palavra chega em segredo. Você monta a original.', mu: '#3350c6', mu2: '#22379a', mt: '#fff', mx: '#3350c6', mf: '#edf0fc', hero: 'heroc', t: 'RQMA' }, m: { nome: 'Mãos', sub: 'As suas mãos são a cifra. A câmera confere na hora.', mu: '#ffc63a', mu2: '#f5a90f', mt: '#0d1b20', mx: '#946200', mf: '#fff7df', hero: 'herom', t: '52LV' } };
+const capa = j => { const m = MUNDOS[j], dente = `<svg class="zona" style="left:0;top:226.800mm" width="210mm" height="6mm" viewBox="0 0 210 6">${Array.from({ length: 21 }, (_, i) => `<circle cx="${5 + i * 10}" cy="0" r="4.800" fill="${m.mu}"/>`).join('')}</svg>`;
+  return `<section class="page capa"><div class="cor"></div>${dente}${[...m.t].slice(0, 3).map((d, i) => { const [x, y, w, g] = [[151, 106, 26, -16], [178, 60, 42, 14], [171, 8, 24, 18]][i]; return `<img class="solta" src="${img('tampa' + d)}" style="left:${x}mm;top:${y}mm;width:${w}mm;transform:rotate(${g}deg)">`; }).join('')}
+  ${LOGO}<h1>Mundo<br>${m.nome}</h1><p>${m.sub}</p><img class="her" src="data:image/webp;base64,${fs.readFileSync(path.join(__dirname, '../app/img', m.hero + '.webp')).toString('base64')}"><div class="nome"><span>Nome</span><u></u><span>Turma</span><u class="cu"></u></div><small>Para economizar tinta, imprima a partir da página 2.</small></section>`; };
+const vis = j => { const m = MUNDOS[j]; return `:root{--mu:${m.mu};--mt:${m.mt};--mx:${m.mx};--mf:${m.mf}}
+.page:not(.capa):before{content:'';position:absolute;left:0;right:0;top:0;height:7.500mm;background:radial-gradient(circle at 50% 0,var(--mu) 2.400mm,transparent 2.450mm) center 100%/5mm 2.500mm repeat-x,linear-gradient(var(--mu),var(--mu)) 0 0/100% 5.100mm no-repeat}
+.page{padding-top:16mm}.fase{padding-top:12mm}.mundo b,.cab span{background:var(--mu);color:var(--mt);font-weight:700;border-radius:4mm;padding:1.700mm 3.600mm 1.900mm}.cab{align-items:center}
+.fase h1 b,.recorte b,.prof h2,.gab .g span,.jogar h2,.d2 li b{color:var(--mx)!important}.tp li:before{background:var(--mu)}
+.mundos{gap:4mm}.mundos li{background:var(--mf);border-radius:5mm;padding:3mm 3mm 3.500mm 3.500mm}.mundos img{margin:-3mm 0 -1mm -1mm;width:34mm;height:34mm}
+.capa{padding:19mm 16mm 0;color:${m.mt}}.capa .cor{position:absolute;left:0;top:0;right:0;height:227mm;background:radial-gradient(130mm 150mm at 50% 74%,${m.mu},${m.mu2} 140%)}.capa>*{position:relative}.capa .zona,.capa .solta{position:absolute}.capa .logo{width:92mm;height:auto;color:${m.mt}}
+.capa h1{font:800 34mm/.92 Gabarito;letter-spacing:-1.200mm;margin:13mm 0 6mm -1mm}.capa p{font-size:7mm;line-height:1.25;max-width:120mm}.capa .her{display:block;width:196mm;margin:-2mm 0 0 -9mm}
+.capa .nome{position:absolute;left:16mm;right:16mm;top:251mm;display:flex;align-items:flex-end;gap:4mm;color:${TINTA};font:700 6.500mm/1 Gabarito}.capa .nome u{flex:1;border-bottom:.5mm solid ${TINTA};height:7mm}.capa .nome .cu{flex:.35}.capa small{position:absolute;left:16mm;top:271mm;font-size:4.300mm;color:${CINZA}}`; };
+
 // monta o PDF e as prévias; avisa se algo passar da borda da página
-async function imprimir(pag, OUT, PREV, previas, extra = '') {
+async function imprimir(mundo, pag, OUT, PREV, previas, extra = '') {
+  pag = [capa(mundo), ...pag]; extra += vis(mundo);
   const doc = c => `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Criptampa</title><style>${css}${extra}</style><body>${c}</body></html>`;
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
   const abrir = async h => { await p.setContent(h, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); };
