@@ -11,7 +11,7 @@ g=''.join(subprocess.check_output(['pdftotext','-f','12','-l','12','-raw',R+'apo
 for f in F:assert ''.join(a+b for a,b in zip(f['g'],f['r'])) in g or all(x in g for x in f['g']),f
 print('gabarito ok')
 # apostila das letras: marcas, palavra secreta em cada folha, e nenhuma folha de fase entrega a resposta
-F=json.loads(subprocess.check_output(['node','-e',f"console.log(JSON.stringify(require('{R}gerador/cifra.js').CESAR))"]));P=R+'apostila-letras.pdf'
+F=json.loads(subprocess.check_output(['node','-e',f"console.log(JSON.stringify(require('{R}gerador/cifra.js').CESAR))"]));P=R+'apostila-cesar.pdf'
 subprocess.run(['pdftoppm','-r','100','-f','5','-l','11','-png',P,T+'/w'])
 for k,f in enumerate(F):
     p=k+5;n=''.join(subprocess.check_output(['pdftotext','-f',str(p),'-l',str(p),'-raw',P,'-']).decode().split());_,i,_=[*d.detectMarkers(cv2.imread(f'{T}/w-{p:02d}.png'))];ids=sorted(i.ravel().tolist());assert ids==[4*f['n']+q for q in range(4)],ids

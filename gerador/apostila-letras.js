@@ -25,14 +25,14 @@ const detetive = f => `<div class="ct det">${faixa()}<div class="dd"><div><h2>Te
 function zona(f, ok) { let o = '<svg class="zona" viewBox="0 0 210 297" width="210mm" height="297mm">'; C.MARCAS.forEach(([x, y], c) => o += marca(4 * f.n + c, x, y));
   C.LUGARES_C.forEach((p, k) => { const s = f.s[k]; if (s) o += tx(p.x, p.y - 18.6, 7.5, s, LIN, 800); o += `<circle cx="${p.x}" cy="${p.y}" r="14.600" fill="#fff" stroke="${s ? COL : '#d3d8db'}" stroke-width=".55" stroke-dasharray="2.65 1.935"/>`; if (s && !ok) o += tx(p.x, p.y, 5, 'letra', '#f0b18f', 500); if (s && ok) o += tampa(f.r[k], p.x + [.3, -.4, .2, -.1][k % 4], p.y + [-.2, .3, .4, -.3][k % 4]); });
   return o + '</svg>'; }
-const fase = (f, ok) => `<section class="page fase"><div class="ftop"><div><div class="mundo"><b>Mundo Letras</b><span>${C.MUNDOS_C[f.m]}</span></div><h1>${f.m ? `Fase <b>${f.k}</b>` : 'Exemplo'}</h1></div>
+const fase = (f, ok) => `<section class="page fase"><div class="ftop"><div><div class="mundo"><b>Mundo de César</b><span>${C.MUNDOS_C[f.m]}</span></div><h1>${f.m ? `Fase <b>${f.k}</b>` : 'Exemplo'}</h1></div>
   <div class="alvo"><span>${f.m === 4 ? 'Palavra secreta, chave ?' : `Palavra secreta, chave ${f.ch}`}</span><strong style="color:${LIN}">${f.s}</strong></div></div><p class="dica">${f.d}</p>
   <div class="meio">${f.m === 3 ? contar(f) : f.m === 4 ? detetive(f) : roda(f.ch, 121, f.m ? '' : 'E') + lado(f, ok)}</div>
   <div class="pt"><b>Coloque a tradução aqui</b><span>uma tampinha por letra ${seta}</span></div>${zona(f, ok)}
   <footer>${LOGO}<span>${ok ? 'Monte com tampinhas de verdade para conferir.' : 'Terminou? Confira com a câmera do celular.'}</span></footer></section>`;
 
 /* ---------- como jogar ---------- */
-const jogar = `<section class="page jogar"><div class="cab">${LOGO}<span>Mundo Letras</span></div><h1 class="tit">Como jogar</h1>
+const jogar = `<section class="page jogar"><div class="cab">${LOGO}<span>Mundo de César</span></div><h1 class="tit">Como jogar</h1>
   <div class="um"><div>${roda(3, 88, 'E')}</div><div class="ex"><p>A letra secreta</p><strong style="color:${LIN}">E</strong><p>com a chave 3 é a letra</p><strong style="color:${COL}">B</strong></div></div>
   <ol class="passos"><li><svg viewBox="0 0 56 34">${tampa('O', 14.5, 17)}${tampa('I', 42, 17)}</svg><h3>1. Decifre</h3><p>Uma tampinha para cada letra da palavra original.</p></li>
   <li><svg viewBox="0 0 56 34"><rect x="17" y="0" width="22" height="34" rx="3.500" fill="${TINTA}"/><rect x="18.600" y="3" width="18.800" height="28" rx="1.200" fill="#fff"/>${tampa('O', 23.4, 17, 0, 4)}${tampa('I', 32.6, 17, 0, 4)}<path d="M20.500 11v-3h3M35.500 11v-3h-3M20.500 23v3h3M35.500 23v3h-3" stroke="${LIN}" stroke-width=".9" fill="none"/></svg><h3>2. Aponte a câmera</h3><p>Olhe de cima, com os quatro quadrados pretos aparecendo.</p></li>

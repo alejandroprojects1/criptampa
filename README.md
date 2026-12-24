@@ -5,7 +5,7 @@ Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na fol
 | Mundo | Tampinhas | O que se faz | Folhas |
 |---|---|---|---|
 | **Números** (cifra de Políbio) | 0 a 9 | cifrar: cada letra vira duas tampinhas, linha e coluna | `apostila-numeros.pdf` |
-| **Letras** (cifra de César) | A a Z | decifrar: a palavra vem em segredo e cada tampinha é uma letra da original | `apostila-letras.pdf` |
+| **César** (cifra de César) | A a Z | decifrar: a palavra vem em segredo e cada tampinha é uma letra da original | `apostila-cesar.pdf` |
 | **Mãos** (grade 5 x 5 e Libras) | nenhuma | cifrar: mão esquerda é a linha, direita é a coluna; decifrar: fazer a letra em Libras | `apostila-maos.pdf` |
 
 ## Usar
@@ -22,7 +22,7 @@ Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na fol
 
 A câmera ao vivo só abre em endereço `https`, e o jogo das mãos também precisa da pasta `maos/` ao lado do `index.html`. No GitHub: **Settings → Pages → Deploy from a branch → main → / (root)**. As fotos são lidas no próprio aparelho e não são enviadas.
 
-Para abrir direto no mundo das letras, use `#letras` no fim do endereço; para os outros mundos, `#numeros` e `#maos`.
+Para abrir direto no mundo das letras, use `#cesar` no fim do endereço; para os outros mundos, `#numeros` e `#maos`.
 
 ## Arquivos
 
@@ -43,7 +43,7 @@ Precisa de Node com `playwright`.
 
 ```sh
 node gerador/apostila.js apostila-numeros.pdf previa
-node gerador/apostila-letras.js apostila-letras.pdf previa
+node gerador/apostila-letras.js apostila-cesar.pdf previa
 node gerador/apostila-maos.js apostila-maos.pdf
 sh app/capas.sh   # miniaturas das capas, para a área de download
 node app/montar.js                   # gera index.html
@@ -62,7 +62,7 @@ Precisa de `bpy` (Blender) e Python 3.13: `sh imagens/tudo.sh PASTA`. O logotipo
 
 Precisa de `jax optax numpy opencv-python-headless pillow fonttools brotli`. Na pasta `TRAB` ficam:
 
-- as folhas: `pdftoppm -r 150 -f 5 -l 11 -png apostila-numeros.pdf TRAB/pg` e `... apostila-letras.pdf TRAB/pgc`;
+- as folhas: `pdftoppm -r 150 -f 5 -l 11 -png apostila-numeros.pdf TRAB/pg` e `... apostila-cesar.pdf TRAB/pgc`;
 - `fredoka-700.ttf` e `gabarito-700.ttf`;
 - `node_modules/mnist` (números à mão) e `maos/*.ttf` (fontes de letra de mão).
 
