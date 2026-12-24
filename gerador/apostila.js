@@ -1,6 +1,6 @@
 // Apostila dos números (cifra de Políbio), em PDF A4, e as prévias em PNG.
 // Uso: node apostila.js saida.pdf [pasta das prévias]
-const { C, TINTA, CINZA, LIN, COL, num, img, LOGO, tampa, marca, seta, imprimir } = require('./comum.js'), F = C.FASES, TONS = [];
+const { C, TINTA, CINZA, LIN, COL, num, img, LOGO, tampa, marca, seta, imprimir, cod, grupo, item, lista, topoLivre } = require('./comum.js'), F = C.FASES, TONS = [];
 const [, , OUT, PREV] = process.argv;
 
 // a grade: números das linhas em verde-petróleo à esquerda, das colunas em laranja em cima
@@ -51,7 +51,7 @@ const jogar = `<section class="page jogar"><div class="cab">${LOGO}<span>Mundo N
 const FIG = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], KIT = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9];
 const prof = `<section class="page prof"><h1 class="tit">Para o professor</h1>
   <div class="hist"><img alt="" src="${img('tocha')}"><div><h2>Quem foi Políbio?</h2><p>Um historiador grego que viveu há mais de 2.100 anos. Ele descreveu como enviar mensagens de longe com tochas: as da esquerda diziam em qual tábua procurar, e as da direita, qual letra. Aqui, as tochas viraram tampinhas.</p></div></div>
-  <h2>Preparar</h2><ul class="tp"><li>Cada grupo usa <b>22 tampinhas</b>: duas de cada número, e três do 1 e do 3.</li><li>Pode ser tampinha de garrafa PET de <b>qualquer cor</b>. O aplicativo lê só o desenho.</li><li>Cole os adesivos da próxima página, bem no meio. O aplicativo lê número impresso melhor que número escrito à mão.</li></ul>
+  <h2>Preparar</h2><ul class="tp"><li>Cada grupo usa <b>22 tampinhas</b>: duas de cada número, e três do 1 e do 3.</li><li>Pode ser tampinha de garrafa PET de <b>qualquer cor</b>. O aplicativo lê só o desenho.</li><li>Cole os adesivos da próxima página, bem no meio. Para as fases 7 a 50, imprima <b>duas vezes</b> os adesivos. O aplicativo lê número impresso melhor que número escrito à mão.</li></ul>
   <div class="seis"><svg viewBox="0 0 64 30" width="64mm">${tampa(6, 15, 15, TONS[3])}${tampa(9, 47, 15, TONS[0])}</svg><p><b>O traço fica embaixo.</b> É ele que separa o 6 do 9, que são o mesmo desenho girado.</p></div>
   <h2>Conferir com o celular</h2><ul class="tp"><li>Aponte de cima para a parte das tampinhas. Os quatro quadrados pretos dizem qual é a fase.</li><li>O aplicativo mostra a palavra que saiu e aponta só o par errado.</li><li>Erro mais comum: trocar linha por coluna. No B, <b>12</b> vira <b>21</b>, que é G.</li></ul>
   <h2>O que se aprende</h2><ul class="tp"><li><b>Computação:</b> cifra, chave, codificar e decodificar.</li><li><b>Matemática:</b> linha, coluna e par ordenado, um passo antes do plano cartesiano.</li><li><b>Conversa:</b> nas fases 2 e 3 a palavra é a mesma. Por que o código mudou?</li><li>Sugestão: do 4º ao 7º ano. As palavras não levam acento nem ç.</li></ul></section>`;
@@ -64,5 +64,14 @@ const adesivos = `<section class="page"><h1 class="tit">Adesivos para recortar</
 const parG = p => `<span class="pg"><u style="color:${LIN}">${p[0]}</u><u style="color:${COL}">${p[1]}</u></span>`;
 const gab = `<section class="page gab"><h1 class="tit">Gabarito</h1>${F.map(f => `<div class="g"><div><span>${f.m ? `Fase ${f.n}, ${C.MUNDOS[f.m]}` : 'Exemplo'}</span><h2>${f.r}</h2></div><div class="gp">${C.cifrar(f.r, f.ch).map((p, i) => `<div>${parG(p)}<b>${f.r[i]}</b></div>`).join('')}</div>${f.q ? '<p>Pergunta: cor do céu</p>' : f.errado ? `<p>Par errado: ${f.errado.map((p, i) => p !== C.cifrar(f.r, f.ch)[i] ? `${p} (${C.letra(p, f.ch)})` : '').join('')}</p>` : '<p></p>'}</div>`).join('')}</section>`;
 
+/* ---------- fases 7 a 50 ---------- */
+const X = C.MAIS.p, de = (m, ch) => X.filter(f => f.m === m && (!ch || f.ch === ch)), ABCD = ['A', 'B', 'C'], qual = f => 'chave ' + ABCD[C.CHAVES.indexOf(f.ch)], quadro = (c, w) => `<i style="width:${w}mm;height:${w}mm;border-color:${c}"></i>`;
+const livre = `<section class="page fase">${topoLivre('Mundo Números', ['Fase', 'Palavra'], `<div class="liv"><span>Escreva a letra. Embaixo, a linha e a coluna.</span><div class="r">${`<div>${quadro('#8b959b', 24)}<p>${quadro(LIN, 12.5)}${quadro(COL, 12.5)}</p></div>`.repeat(6)}</div></div>`)}
+  <div class="pt"><b>Coloque as tampinhas aqui</b><span>da esquerda para a direita ${seta}</span></div>${zona({ n: C.LIVRES[0].n, m: 3, r: '' })}<footer>${LOGO}<span>Terminou? Confira com a câmera do celular.</span></footer></section>`;
+const bloco = (t, ch, l) => `<div><h2>${t}</h2>${grade(ch, 11)}<ul>${l.map(f => `<li><i>${f.k}</i>${f.r}</li>`).join('')}</ul></div>`;
+const listas = [lista('Mais palavras', `<div class="gs">${bloco('Cifrar', C.SIMPLES, de(1))}${C.CHAVES.map((ch, i) => bloco('Chave ' + ABCD[i], ch, de(2, ch))).join('')}</div>`),
+  lista('Mais segredos', grupo('Decifrar', 'Use a grade de Cifrar. Responda à pergunta.', de(3).map(f => item(f, f.q.split(' ').map(p => cod(C.cifrar(p, f.ch))).join('<s class="es"></s>'))), 1) + grupo('Detetive', 'Um par está errado. Monte o código certo.', de(4).map(f => item(f, `${f.r}<br>${cod(f.errado)}`, qual(f))), 2))];
+const gab2 = lista('Gabarito, fases 7 a 50', `<div class="gb">${grupo('', '', X.map(f => item(f, `${f.r}<br>${cod(C.cifrar(f.r, f.ch))}`)), 3)}</div>`);
+
 const vazia = { ...F[0], d: 'Primeiro a linha, depois a coluna.' }, chave = { ...F[3], n: 0, r: 'BOLA', m: 2, d: 'Os números da grade mudaram. O código também.' };
-imprimir('p', [jogar, prof, adesivos, fase(F[0], true), ...F.slice(1).map(f => fase(f)), gab], OUT, PREV, [['bola-vazia', fase(vazia)], ['bola-resolvida', fase(F[0], true)], ['bola-chave', fase(chave, true).replace(/Fase <b>0<\/b>/, 'Exemplo')]]);
+imprimir('p', [jogar, prof, adesivos, fase(F[0], true), ...F.slice(1).map(f => fase(f)), livre, ...listas, gab, gab2], OUT, PREV, [['bola-vazia', fase(vazia)], ['bola-resolvida', fase(F[0], true)], ['bola-chave', fase(chave, true).replace(/Fase <b>0<\/b>/, 'Exemplo')]], '.es{display:inline-block;width:6mm}.lis .gb li{min-height:0;padding:1mm 2.500mm}.lis .gb li div{font-size:4.700mm;line-height:1.05}.lis .gb .cod{font-size:4.400mm;gap:1.500mm}.lis .gb h2{display:none}.lis .gb ul{gap:1.300mm 3mm}');

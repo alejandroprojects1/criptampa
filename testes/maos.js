@@ -6,7 +6,7 @@ const { chromium } = require('playwright'), C = require('../gerador/cifra.js'), 
     window.poe = async a => { const o = []; for (const [n, x, l] of a) { const m = new Image(); m.src = '/gerador/img/' + n + '.webp'; await m.decode(); o.push([m, x, l]); } window.cena = o; pinta(); };
     setInterval(pinta, 50); Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: async () => c.captureStream(20) } }); });
   const ok = (c, m) => { console.log((c ? 'ok   ' : 'ERRO ') + m); if (!c) process.exitCode = 1; }, abre = async n => { await p.goto(s.url + '?' + Math.random() + '#maos'); await p.click(`.fases [data-n="${n}"]`); };
-  for (const f of C.MAOS.filter(f => !SO || f.k === +SO)) {
+  for (const f of C.MAOS.concat(C.MAIS.m).filter(f => SO ? f.k === +SO : f.k < 7)) {
     await abre(f.n); if (P) await p.screenshot({ path: `${P}/maos-${f.k}.png`, fullPage: true }); await p.click('[data-m=sem]');
     for (let i = 0; i < f.r.length; i++) { if (f.modo === 'cifrar') { await p.click(`[data-e="${f.s[i][0]}"]`); await p.click(`[data-r="${f.s[i][1]}"]`); await p.waitForTimeout(1050); } else { await p.click(`[data-s="${f.r[i]}"]`); await p.waitForTimeout(650); } if (P && i === 1) await p.screenshot({ path: `${P}/maos-${f.k}-sem.png`, fullPage: true }); }
     ok(await p.waitForSelector('#fest:not([hidden])', { timeout: 3000 }).then(() => 1, () => 0), `fase ${f.k} sem câmera`);

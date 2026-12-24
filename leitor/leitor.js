@@ -3,7 +3,7 @@
 (function (raiz) {
   const C = typeof require !== 'undefined' ? require('../gerador/cifra.js') : raiz.CIFRA;
   const IDS = new Map();
-  C.FASES.concat(C.CESAR).forEach(f => { for (let c = 0; c < 4; c++) for (let g = 0, b = C.BITS[4 * f.n + c]; g < 4; g++) { IDS.set(b, { fase: f.n, canto: c, giro: g }); b = girar(b); } });
+  C.FASES.concat(C.CESAR, C.LIVRES).forEach(f => { for (let c = 0; c < 4; c++) for (let g = 0, b = C.BITS[4 * f.n + c]; g < 4; g++) { IDS.set(b, { fase: f.n, canto: c, giro: g }); b = girar(b); } });
   // gira o desenho 4 x 4 um quarto de volta (sentido horário)
   function girar(b) { let o = 0; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) o = o << 1 | (b >> (15 - ((3 - x) * 4 + y)) & 1); return o; }
 

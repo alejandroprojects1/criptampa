@@ -40,7 +40,7 @@
     { n: 13, k: 3, m: 2, ch: 5, r: 'GATO', d: 'A chave mudou. Gire a roda de novo.', da: 'Gire a roda até a chave 5.', fim: 'Mesma palavra, outra chave, outro segredo!' },
     { n: 14, k: 4, m: 2, ch: 7, r: 'ESCOLA', d: 'Outra chave, outro segredo.', da: 'Gire a roda até a chave 7.' },
     { n: 15, k: 5, m: 3, ch: 4, r: 'ZEBRA', d: 'Agora sem roda. Antes do A vem o Z.', da: 'Agora sem roda. Conte no alfabeto.' },
-    { n: 16, k: 6, m: 4, ch: 6, r: 'MARTE', d: 'Ninguém contou a chave. Pista: é um planeta.', da: 'Gire a roda e ache a chave. Pista: é um planeta.', fim: 'A chave era 6. Você quebrou o segredo sem ela!' },
+    { n: 16, k: 6, m: 4, ch: 6, r: 'MARTE', d: 'Ninguém contou a chave. Pista: é um planeta.', da: 'Gire a roda e ache a chave. Pista: é um planeta.', pista: 'um planeta', fim: 'A chave era 6. Você quebrou o segredo sem ela!' },
   ];
   CESAR.forEach(f => { f.j = 'c'; f.s = cesar(f.r, f.ch); });
 
@@ -59,7 +59,30 @@
     { n: 26, k: 6, m: 4, modo: 'decifrar', ch: K5, r: 'AMOR', d: 'Grade com chave e resposta em Libras.', fim: 'Mensagem secreta entregue sem nenhum som!' },
   ];
   MAOS.forEach(f => { f.j = 'm'; f.s = cifra5(f.r, f.ch); });
-  const lugares = f => f.j === 'c' ? LUGARES_C : LUGARES, porN = n => FASES.concat(CESAR, MAOS).find(f => f.n === n);
+
+  /* ---------- mais palavras: com as fases da apostila e o exemplo, cada mundo chega a 50. Não têm marca própria: no papel, usam a folha livre ---------- */
+  const K3 = { l: '529381', c: '740162' }, CHAVES = [K1, K2, K3], L5 = { l: '24153', c: '43512' }, W = s => s.split(' ');
+  // uma coluna trocada em um par: sai outra letra, e só ela está errada
+  const erra = (r, ch, i) => cifrar(r, ch).map((p, q) => q === i % r.length ? p[0] + ch.c[(ch.c.indexOf(p[1]) + 1 + i % 4) % 6] : p);
+  const MAIS = {
+    p: [...W('PATO MALA DADO LIVRO PIPA NUVEM FOGO PEIXE JANELA BARCO PRAIA MILHO').map(r => ({ m: 1, ch: SIMPLES, r, d: 'Primeiro a linha, depois a coluna.' })),
+      ...W('CASA FOCA LEITE VENTO TIGRE PONTE FESTA CINEMA GIRAFA QUEIJO SAPATO PIRATA').map((r, i) => ({ m: 2, ch: CHAVES[i % 3], r, d: 'Olhe os números da grade: eles mudaram.' })),
+      ...[['VERDE', 'COR DA GRAMA'], ['GATO', 'BICHO QUE MIA'], ['LUA', 'BRILHA DE NOITE'], ['BRANCO', 'COR DA NEVE'], ['SAPO', 'PULA E COAXA'], ['TERRA', 'NOSSO PLANETA'], ['ESCOLA', 'ONDE SE ESTUDA'], ['ABELHA', 'QUEM FAZ MEL']].map(([r, q]) => ({ m: 3, ch: SIMPLES, r, q, d: 'Descubra a pergunta. Responda com tampinhas.' })),
+      ...W('CHAVE PISTA MAPA CAIXA COFRE SENHA LUPA PORTA ENIGMA NINJA CARTA TORRE').map((r, i) => ({ m: 4, ch: CHAVES[i % 3], r, errado: erra(r, CHAVES[i % 3], i + 1), d: 'Um par está errado. Monte o código certo.' }))],
+    c: [...W('LUA PATO FLOR MESA LIVRO NUVEM TIGRE PONTE MILHO BARCO VENTO FESTA').map((r, i) => ({ m: 1, ch: [2, 3, 4][i % 3], r })),
+      ...W('GELO PRATO CHUVA VIOLA PEDRA NAVIO MUNDO FRUTA QUEIJO CORUJA JARDIM CINEMA').map((r, i) => ({ m: 2, ch: [5, 8, 6, 9, 7, 10, 12, 11][i % 8], r })),
+      ...W('ZERO AZUL BICHO CALDO BALDE DISCO ABRIL BEIJO CHAVE BRASIL').map((r, i) => ({ m: 3, ch: [2, 3, 4, 5][i % 4], r })),
+      ...[['URSO', 'um bicho'], ['PERA', 'uma fruta'], ['CINZA', 'uma cor'], ['JUNHO', 'um mês'], ['PIANO', 'um instrumento'], ['LUVA', 'uma peça de roupa'], ['SURFE', 'um esporte'], ['CHILE', 'um país'], ['SUCO', 'uma bebida'], ['TUCANO', 'uma ave']].map(([r, pista], i) => ({ m: 4, ch: [4, 7, 3, 8, 5, 9, 2, 6][i % 8], r, pista }))],
+    m: [...W('PATO BOLA GATO FLOR CASA PIPA MAPA SAPO LIVRO PEIXE TIGRE FESTA').map(r => ({ m: 1, ch: D5, r })),
+      ...W('MAR VIDA MESA DADO NAVE BICO URSO LOBO VILA GELO REMO AULA').map(r => ({ m: 2, ch: D5, r })),
+      ...W('TREM FOCA CHUVA PONTE MILHO PRAIA VENTO FRUTA PORTA BARCO').map((r, i) => ({ m: 3, ch: [K5, L5][i % 2], r })),
+      ...W('NOME ONDA SONO SINAL VERDE ABRIL LIVRE MUNDO CORAL AREIA').map((r, i) => ({ m: 4, ch: [K5, L5][i % 2], r }))] };
+  Object.entries(MAIS).forEach(([j, l]) => l.forEach((f, i) => { f.j = j; f.k = i + 7; f.n = { p: 100, c: 200, m: 300 }[j] + f.k;
+    if (j === 'c') { f.s = cesar(f.r, f.ch); f.d = [0, `Gire a roda até a chave ${f.ch}.`, `Gire a roda até a chave ${f.ch}.`, 'Sem roda. Conte no alfabeto.', `Ache a chave. Pista: é ${f.pista}.`][f.m]; if (f.m === 4) f.fim = `A chave era ${f.ch}. Você quebrou o segredo sem ela!`; }
+    if (j === 'm') { f.modo = f.m % 2 ? 'cifrar' : 'decifrar'; f.s = cifra5(f.r, f.ch); f.d = MAOS.find(x => x.m === f.m).d; } }));
+  // a folha livre só diz o mundo: quem escolhe a fase é o jogador, no aplicativo
+  const LIVRES = [{ n: 30, j: 'p' }, { n: 31, j: 'c' }].map(f => ({ ...f, m: 0, r: '', d: '', livre: true }));
+  const lugares = f => f.j === 'c' ? LUGARES_C : LUGARES, TODAS = [...FASES, ...CESAR, ...MAOS, ...MAIS.p, ...MAIS.c, ...MAIS.m, ...LIVRES], porN = n => TODAS.find(f => f.n === n);
   function avaliarC(f, t) {
     let fim = 0; for (let i = 0; i < 12; i++) if (t[i]) fim = i + 1;
     const lista = Array.from({ length: Math.max(fim, f.r.length) }, (_, i) => { const x = t[i] || '', ok = f.r[i], dif = x && x !== '?' && ok ? (ABC.indexOf(x) - ABC.indexOf(ok) + 26) % 26 : 0;
@@ -71,7 +94,7 @@
     const geral = { vazio: `Falta a ${n}.`, ilegivel: `Não li a ${n}. Toque na tampinha com ? ou leia de novo.`, sobra: 'Tem tampinha a mais. Tire o que sobrou.' }[p.tipo]; if (geral) return geral;
     if (f.m === 4) { // sem entregar a chave
       const ks = a.lista.map((q, j) => q.x && f.s[j] ? (ABC.indexOf(f.s[j]) - ABC.indexOf(q.x) + 26) % 26 : -1).filter(k => k >= 0);
-      return ks.length > 1 && ks.every(k => k === ks[0]) ? (ks[0] ? `Com a chave ${ks[0]} não sai um planeta. Tente outra.` : 'Esta ainda é a palavra secreta. Gire a roda.') : 'A chave é a mesma para todas as letras. Confira uma por uma.'; }
+      return ks.length > 1 && ks.every(k => k === ks[0]) ? (ks[0] ? `Com a chave ${ks[0]} não sai ${f.pista}. Tente outra.` : 'Esta ainda é a palavra secreta. Gire a roda.') : 'A chave é a mesma para todas as letras. Confira uma por uma.'; }
     return { igual: `A ${n} ainda é a secreta. No alfabeto, ${volta}.`, frente: `Na ${n}, você andou para a frente. Para decifrar, ${volta}.`, falta1: `Quase! Na ${n}, volte mais uma.`, passou1: `Quase! Na ${n}, você voltou uma a mais.`, outro: `Confira a ${n}: ache o ${f.s[i]} e ${volta}.` }[p.tipo];
   }
   // compara as tampinhas (12 textos: '0'..'9', '' vazio, '?' ilegível) com a resposta da fase
@@ -95,6 +118,6 @@
     return { vazio: `Falta o ${n[i]} par.`, metade: `${onde} falta uma tampinha. Cada letra usa duas.`, ilegivel: `Não li o ${n[i]} par. Toque na tampinha com ? ou leia de novo.`, trocado: `${onde}, a ordem está trocada. Primeiro a linha, depois a coluna.`,
       fora: `${onde}, ${f.ch.l.indexOf(p.l) < 0 ? `não existe a linha ${p.l}` : `não existe a coluna ${p.c}`} nesta grade.`, coluna: `${onde}, a linha está certa. Confira a coluna.`, linha: `${onde}, a coluna está certa. Confira a linha.`, outro: `Confira o ${n[i]} par: procure de novo a linha e a coluna ${alvo}.`, sobra: 'Tem tampinha a mais. Tire o que sobrou.' }[p.tipo];
   }
-  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, marcas, dica, LUGARES, LUGARES_C, lugares, MARCA, MARCAS, BITS, MUNDOS, FASES, ABC, cesar, MUNDOS_C, CESAR, porN, G5, D5, K5, PARADAS, cifra5, letra5, MUNDOS_M, MAOS };
+  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, marcas, dica, LUGARES, LUGARES_C, lugares, MARCA, MARCAS, BITS, MUNDOS, FASES, ABC, cesar, MUNDOS_C, CESAR, porN, G5, D5, K5, PARADAS, cifra5, letra5, MUNDOS_M, MAOS, MAIS, LIVRES, CHAVES, L5 };
   if (typeof module !== 'undefined') module.exports = api; else raiz.CIFRA = api;
 })(this);

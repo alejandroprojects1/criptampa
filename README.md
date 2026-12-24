@@ -22,6 +22,8 @@ Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na fol
 
 A câmera ao vivo só abre em endereço `https`, e o jogo das mãos também precisa da pasta `maos/` ao lado do `index.html`. No GitHub: **Settings → Pages → Deploy from a branch → main → / (root)**. As fotos são lidas no próprio aparelho e não são enviadas.
 
+Cada mundo tem 50 fases. As 6 primeiras têm folha própria; as fases 7 a 50 usam a **folha livre**: abra a fase no jogo, monte na folha e toque em Ler a folha. As palavras ficam em `gerador/cifra.js` (`MAIS`).
+
 Para abrir direto no mundo das letras, use `#cesar` no fim do endereço; para os outros mundos, `#numeros` e `#maos`.
 
 ## Arquivos
@@ -49,7 +51,7 @@ sh app/capas.sh   # miniaturas das capas, para a área de download
 node app/montar.js                   # gera index.html
 node testes/fases.js && node testes/letras.js
 python3 testes/pdf.py PASTA          # confere os PDFs
-node testes/telas.js PASTA && node testes/telas-letras.js PASTA && node testes/arrastar.js PASTA && node testes/maos.js PASTA && node testes/mundos.js PASTA && node testes/sinais.js PASTA && node testes/sons.js
+node testes/telas.js PASTA && node testes/telas-letras.js PASTA && node testes/arrastar.js PASTA && node testes/maos.js PASTA && node testes/mundos.js PASTA && node testes/sinais.js PASTA && node testes/sons.js && node testes/palavras.js && node testes/cinquenta.js PASTA
 ```
 
 Para mudar uma palavra, edite `FASES` (números), `CESAR` (letras) ou `MAOS` (mãos) em `gerador/cifra.js` e rode os comandos de cima. Nas letras, prefira palavras sem letra repetida: assim basta uma tampinha de cada.
