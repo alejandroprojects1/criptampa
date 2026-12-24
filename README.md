@@ -1,25 +1,48 @@
 # Criptampa
 
-Criptografia com tampinhas numeradas de 0 a 9. Cada letra usa duas tampinhas: linha e coluna.
+Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na folha impressa e a câmera do celular confere.
 
-| Arquivo | O que é |
+| Jogo | Tampinhas | O que se faz | Folhas |
+|---|---|---|---|
+| **Números** (cifra de Políbio) | 0 a 9 | cifrar: cada letra vira duas tampinhas, linha e coluna | `apostila-numeros.pdf` |
+| **Letras** (cifra de César) | A a Z | decifrar: a palavra vem em segredo e cada tampinha é uma letra da original | `apostila-letras.pdf` |
+
+## Usar
+
+1. Imprima a apostila em tamanho real (100%).
+2. Cole os adesivos nas tampinhas. A cor da tampinha não importa.
+3. Abra o aplicativo (`index.html`) e toque em **Ler a folha**. Ele reconhece sozinho o jogo e a fase.
+
+A câmera ao vivo só abre em endereço `https`. No GitHub: **Settings → Pages → Deploy from a branch → main → / (root)**. As fotos são lidas no próprio aparelho e não são enviadas.
+
+Para abrir direto no jogo das letras, use `#letras` no fim do endereço.
+
+## Arquivos
+
+| Pasta ou arquivo | O que é |
 |---|---|
-| `apostila-numeros.pdf` | apostila A4 de teste: como jogar, professor, adesivos, exemplo, 6 fases e gabarito |
-| `index.html` | o aplicativo inteiro em um arquivo |
-| `gerador/cifra.js` | a cifra, as fases e as medidas da folha (vale para tudo) |
-| `gerador/apostila.js` | faz o PDF e as prévias |
-| `leitor/` | leitor da câmera e os scripts do treino |
+| `index.html` | o aplicativo inteiro em um arquivo (gerado, não edite) |
+| `gerador/cifra.js` | as duas cifras, as fases, as dicas e as medidas da folha |
+| `gerador/apostila.js`, `gerador/apostila-letras.js` | fazem os PDFs. As peças comuns ficam em `comum.js` |
+| `app/modelo.html` | o código do aplicativo |
+| `leitor/` | leitor da câmera e os programas do treino |
+| `imagens/` | cenas em 3D e logotipo |
 | `testes/` | conferências por programa |
 
 ## Refazer
 
+Precisa de Node com `playwright`.
+
 ```sh
 node gerador/apostila.js apostila-numeros.pdf previa
-node app/montar.js            # gera index.html
-node testes/fases.js          # cifra, fases e tampinhas por grupo
-python3 testes/pdf.py PASTA   # confere o PDF
-node testes/telas.js PASTA    # percorre as telas
+node gerador/apostila-letras.js apostila-letras.pdf previa
+node app/montar.js                   # gera index.html
+node testes/fases.js && node testes/letras.js
+python3 testes/pdf.py PASTA          # confere os PDFs
+node testes/telas.js PASTA && node testes/telas-letras.js PASTA
 ```
+
+Para mudar uma palavra, edite `FASES` (números) ou `CESAR` (letras) em `gerador/cifra.js` e rode os comandos de cima. Nas letras, prefira palavras sem letra repetida: assim basta uma tampinha de cada.
 
 ## Imagens em 3D
 
@@ -27,12 +50,15 @@ Precisa de `bpy` (Blender) e Python 3.13: `sh imagens/tudo.sh PASTA`. O logotipo
 
 ## Treinar o leitor
 
-Precisa de `jax optax numpy opencv-python-headless pillow fonttools brotli`. Na pasta `TRAB` ficam as páginas (`pdftoppm -r 150 -f 4 -l 10 -png apostila-numeros.pdf TRAB/pg`), `fredoka-700.ttf`, `gabarito-700.ttf` e `node_modules/mnist`.
+Precisa de `jax optax numpy opencv-python-headless pillow fonttools brotli`. Na pasta `TRAB` ficam:
+
+- as folhas: `pdftoppm -r 150 -f 4 -l 10 -png apostila-numeros.pdf TRAB/pg` e `... apostila-letras.pdf TRAB/pgc`;
+- `fredoka-700.ttf` e `gabarito-700.ttf`;
+- `node_modules/mnist` (números à mão) e `maos/*.ttf` (fontes de letra de mão).
 
 ```sh
-export TRAB=...
-for w in 1 2 3 4; do python3 gerar.py $w 1900 & done; python3 gerar.py 99 40; wait
-python3 treinar.py 14
+export TRAB=...  JOGO=p     # JOGO=c para as letras
+cd leitor
+for w in 1 2 3 4; do python3 gerar.py $w 2700 & done; python3 gerar.py 99 60; wait
+python3 treinar.py 16
 ```
-
-Para mudar uma palavra, edite `FASES` em `gerador/cifra.js` e rode os comandos de cima. As marcas dos cantos guardam o número da fase (até a 59).

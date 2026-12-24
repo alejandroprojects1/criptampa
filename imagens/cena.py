@@ -1,5 +1,5 @@
 # Peças e cenas em 3D: python cena.py <cena> <saida.png> <largura> <altura> <amostras>
-# cenas: hero, fechado, aberto, tampa0..tampa9, m1 m2 m3 m4, tocha
+# cenas: hero, fechado, aberto, tampa0..tampa9, tampaA..tampaZ, m1 m2 m3 m4, tocha; do jogo das letras: heroc, c1 c2 c3 c4, louros
 import bpy, sys, math, os
 from mathutils import Vector
 CENA, OUT, RW, RH, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
@@ -42,7 +42,7 @@ def placa(w, h, z, r, m, pai=None, loc=(0, 0, 0), rot=(0, 0, 0), bv=.06):
 FONTE = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fredoka700.ttf'))
 def texto(t, alt, m, pai=None, loc=(0, 0, 0), rot=(0, 0, 0), ex=.02):
     "texto centrado pela caixa; alt = altura das maiúsculas"
-    c = bpy.data.curves.new('t', 'FONT'); c.body = t; c.font = FONTE; c.size = alt/.7; c.extrude = ex; c.bevel_depth = 0 if t == '8' else min(.012, ex*.4); c.resolution_u = 16; o = novo('t', c, m, pai); bpy.context.view_layer.update()
+    c = bpy.data.curves.new('t', 'FONT'); c.body = t; c.font = FONTE; c.size = alt/.7; c.extrude = ex; c.bevel_depth = 0 if t in '8B' else min(.012, ex*.4); c.resolution_u = 16; o = novo('t', c, m, pai); bpy.context.view_layer.update()
     b = [Vector(v) for v in o.bound_box]; cx = (min(v.x for v in b)+max(v.x for v in b))/2; cy = (min(v.y for v in b)+max(v.y for v in b))/2; e = vazio(loc, rot, 1, pai); o.parent = e; o.location = (-cx, -cy, 0); return e
 def esfera(r, m, pai, loc, esc=(1, 1, 1)):
     n, k = 48, 24; V = [(r*math.sin(math.pi*i/k)*math.cos(2*math.pi*j/n), r*math.sin(math.pi*i/k)*math.sin(2*math.pi*j/n), r*math.cos(math.pi*i/k)) for i in range(k+1) for j in range(n)]
@@ -107,6 +107,26 @@ def tocha(loc, rot=(0, 0, 0), esc=1):
         for v in o.data.vertices: q = max(0, v.co.z-3.7)/h; v.co.x += .22*r*math.sin(q*5)*q
     return e
 
+def roda(loc, rot=(0, 0, 0), esc=1, k=3, marca=3, centro=True):
+    "roda de Cesar: fora a letra secreta, dentro a original, girada na chave k. marca: casa com o par dourado, que fica na frente"
+    e = vazio(loc, rot, esc); L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; pr = lambda R, h: [(R-.12, 0), (R, .12), (R, h-.12), (R-.04, h-.04), (R-.12, h), (.02, h)]
+    torno(pr(6.3, .5), 208, mat('#0a2a33', .3, 0, .4), e); torno([(6.05, .5), (6.05, .62), (5.99, .66), (.02, .66)], 208, mat(LIN, .3, 0, .3), e); torno(pr(4.55, .5), 208, mat('#ffe3d2', .35, 0, .25), e, loc=(0, 0, .6)); torno(pr(3.05, .3), 208, mat('#fdfdfb', .4, 0, .2), e, loc=(0, 0, 1))
+    for i, x in enumerate(L):
+        a = (i-marca)*2*math.pi/26; g = math.degrees(a); d = L[(i-k) % 26]; on = i == marca; p = lambda q, z: (q*math.sin(a), -q*math.cos(a), z)
+        if on: placa(1.12, 1.2, .42, .24, mat(OURO, .3, 0, .3), e, p(5.3, .62), (0, 0, g), .07); placa(.98, 1.12, .42, .24, mat(OURO, .3, 0, .3), e, p(3.82, 1.06), (0, 0, g), .07)
+        texto(x, .74, mat(INK if on else '#ffffff', .4), e, p(5.3, 1.04 if on else .67), (0, 0, g), .014); texto(d, .64, mat(INK, .4), e, p(3.82, 1.49 if on else 1.11), (0, 0, g), .014)
+    if centro: tampinha((0, 0, 1.28), LAR, k, (0, 0, -rot[2]), 1.12, e)
+    return e
+def louros(loc, rot=(0, 0, 0), esc=1):
+    "coroa de louros dourada, aberta em cima"
+    e = vazio(loc, rot, esc); m = mat('#f2b52c', .24, .6, .4); R = 2.5
+    for s in (-1, 1):
+        A = [rad(-90+s*(6+148*t/40)) for t in range(41)]; tubo([(R*math.cos(a), R*math.sin(a), .1) for a in A], .07, m, e)
+        for j in range(13):
+            a = rad(-90+s*(12+11.6*j)); t = math.degrees(a)+s*90; h = .74-.018*j
+            for q, dz in ((-1, .1), (1, .1)): o = esfera(h, m, e, ((R+q*.36)*math.cos(a), (R+q*.36)*math.sin(a), .16+dz), (1, .36, .16)); o.rotation_euler = (rad(q*14), 0, rad(t-s*q*-27))
+    return e
+
 def olho(de, para, lente):
     c = bpy.data.cameras.new('c'); c.lens = lente; o = novo('c', c, None, None, de); o.rotation_euler = (Vector(para)-Vector(de)).to_track_quat('-Z', 'Y').to_euler(); S.camera = o
 def luz(loc, para, tam, w, cor='#ffffff'):
@@ -124,7 +144,7 @@ if CENA == 'hero':
 elif CENA in ('fechado', 'aberto'):
     chao(); mascote((0, 0, 0), (0, 0, 14), 1, CENA == 'aberto'); olho((-1.2, -14, 4.3), (0, 0, 2.15 if CENA == 'aberto' else 1.95), 75 if CENA == 'aberto' else 80); estudio(1, .8)
 elif CENA.startswith('tampa'):
-    n = int(CENA[5:]); tampinha((0, 0, 0), TONS[n], n); olho((0, -3.6, 14), (0, -.12, .6), 128); estudio(1, .8)
+    n = CENA[5:]; tampinha((0, 0, 0), TONS[int(n) if n.isdigit() else (ord(n)-64)*3 % 10], n); olho((0, -3.6, 14), (0, -.12, .6), 128); estudio(1, .8)
 elif CENA == 'm1':
     chao(); e = vazio((0, 0, 0), (0, 0, 16)); placa(5.5, 5.5, .5, .75, mat('#0a2a33', .3, 0, .4), e, bv=.14)
     for i, (x, y, l, c, q) in enumerate([(1, 1, '2', LAR, '#ffffff'), (0, 1, '1', LAR, '#ffffff'), (-1, 0, '1', LIN, '#ffffff'), (0, 0, 'A', '#cdeaec', INK), (1, 0, 'B', OURO, INK), (-1, -1, '2', LIN, '#ffffff'), (0, -1, 'G', '#fafaf7', INK), (1, -1, 'H', '#ffdcc8', INK)]): tecla(x*P, y*P, l, c, q, .42, .95 if l == 'B' else .42, e)
@@ -137,6 +157,22 @@ elif CENA == 'm4':
     chao(); tampinha((-.75, .55, 0), '#e0332b', 9, (0, 0, 6), 1.2); lupa((-.7, .45, 2.1), (6, 0, -42), 1.05); tampinha((-2.4, -2.1, 0), '#12a064', 0, (0, 0, -14), .85); tampinha((2.6, 1.9, 0), '#8450d0', 6, (0, 0, 14), .85); olho((-1.5, -13, 11.5), (.3, -.1, .8), 70); estudio(1, .75)
 elif CENA == 'tocha':
     chao(); tocha((-1.15, .3, 0), (0, -6, 0)); tocha((1.15, .2, 0), (0, 7, 0), .92); olho((-1, -17, 6), (0, 0, 2.9), 80); estudio(1, .7)
+elif CENA == 'heroc':
+    chao(); roda((-1.1, .9, 0), (0, 0, -24), 1.13); mascote((5.7, -5.2, 0), (0, 0, 17), 1.75, olhar=(-.03, 0))
+    for x, y, c, l, g in ((-5.4, -7.5, '#e0332b', 'S', 8), (-2.1, -8.0, '#1f69da', 'O', -6), (1.2, -7.7, '#12a064', 'L', 5)): tampinha((x, y, 0), c, l, (0, 0, g), 1.12)
+    tampinha((-9.1, -3.6, 0), '#f6b40e', 'A', (0, 0, 24)); tampinha((9.1, .6, 0), '#8450d0', 'E', (0, 0, -20)); tampinha((8.2, 6, 0), '#dd4192', 'M', (0, 0, 12)); olho((-3.2, -25, 20.5), (.1, -1.15, .5), 47); estudio(1.7, .62)
+elif CENA == 'c1':
+    chao(); roda((0, 0, 0), (0, 0, -20), .5); olho((-1.5, -13, 11.5), (0, 0, .3), 88); estudio(1, .75)
+elif CENA == 'c2':
+    chao(); roda((-.55, .55, 0), (0, 0, -34), .45, 7, 7); chave((-.2, -2.35, .3), (0, 0, 14), .85); olho((-1.5, -13, 11.5), (.15, -.25, .3), 80); estudio(1, .75)
+elif CENA == 'c3':
+    chao(); e = vazio((0, 0, 0), (0, 0, 14))
+    for i, (x, c) in enumerate(zip('YZABC', ['#fafaf7', OURO, '#fafaf7', '#cdeaec', '#ffdcc8'])): a = rad(200-i*55); tecla(1.95*math.cos(a), 1.75*math.sin(a)-.1, x, c, INK, 0, .95 if x == 'Z' else .45, e)
+    olho((-1.5, -13, 11.5), (0, -.1, .4), 88); estudio(1, .75)
+elif CENA == 'c4':
+    chao(); tampinha((-.75, .55, 0), '#1f69da', '?', (0, 0, 6), 1.2, adesivo=True); lupa((-.7, .45, 2.1), (6, 0, -42), 1.05); tampinha((-2.4, -2.1, 0), '#f6b40e', 'M', (0, 0, -14), .85); tampinha((2.6, 1.9, 0), '#dd4192', 'A', (0, 0, 14), .85); olho((-1.5, -13, 11.5), (.3, -.1, .8), 70); estudio(1, .75)
+elif CENA == 'louros':
+    chao(); louros((0, .2, 0), (0, 0, 0), 1.05); tampinha((0, .2, 0), '#b3202a', 'C', (0, 0, 0), 1.1); olho((-1, -11, 14), (0, 0, .4), 78); estudio(1, .7)
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.93, .97, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .55
 S.render.engine = 'CYCLES'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True; S.cycles.max_bounces = 6; S.render.film_transparent = True; S.view_settings.view_transform = 'Standard'
 S.render.resolution_x, S.render.resolution_y = RW, RH; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; S.render.filepath = os.path.abspath(OUT); bpy.ops.render.render(write_still=True)

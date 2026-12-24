@@ -9,9 +9,10 @@
 
   // medidas em mm na folha A4
   const LUGARES = Array.from({ length: 12 }, (_, k) => { const n = k % 6; return { x: 26.9 + n * 29.8 + Math.floor(n / 2) * 3.6, y: k < 6 ? 215 : 252 }; });
+  const LUGARES_C = Array.from({ length: 12 }, (_, k) => ({ x: 26.9 + (k % 6) * 31.24, y: k < 6 ? 215 : 252 })); // César: uma tampinha por letra
   const MARCA = 10, MARCAS = [[12, 183], [188, 183], [188, 279], [12, 279]]; // canto de cima à esquerda de cada marca, em sentido horário
 
-  // desenho 4 x 4 de cada marca (dicionário aberto ArUco 4x4_250): número = 4 x fase + canto
+  // desenho 4 x 4 de cada marca (dicionário aberto ArUco 4x4_250): número = 4 x n + canto. Cada n é de uma fase só, dos dois jogos
   const BITS = 'b5320f9a332d9946549e79cd9e2ec4f2fedacf56f99111a70eb72a0f24b1263e466566006c5e76af868bb02bccd5dd82fe479471ace4a5542123346f441557b29ecff0cb08ae0929187504ff0df61c5a17182a28328c38b224e82eeb2d3f4b64502e5013519455685d415f9768016867612461e96b126fe567df7e1b80a083448ba2937a846c852a859c9c899fa1bb7cbc04b65bbfc8b7abca1fc962d958d3d5cc98c7a0c537e95df925fbbbee2af74d35758aad76170acf064b2dc149d843f44f364fd369e470c77a6eb4eaed4ffce7fea6002500430a880a86026f001c009708370a3109c60b0109fb0b581082182d10781073127412b11af913060c0e0cf104330c9f0ef20efd074c0fa4072f05b50f9107db1ee414391d8015c81f8b15ba1db1208028e922a228532af022f72940214629b92b9c2bb238ca382e300738e73a493a65325d3b88391d3bd3264727802faa2d1425de25532f7734483ca83c41340d34fb369a3de0356a3d093ded3fc43f6c37ce3d5c3d7637b03f173fff48e542684a2d4160495141dd4bdf584f5a485816505d5afa5ab551235b8a591951354c6946c14e0b445f4e594d834d7d47d847735c855e44562b5cbb55c35f6e5feb5d12555e6270621561c26b2063456b5c6b5b780c7acf787f798071e5717479b6'.match(/.{4}/g).map(h => parseInt(h, 16));
 
   const K1 = { l: '175093', c: '428609' }, K2 = { l: '806274', c: '395170' };
@@ -26,8 +27,40 @@
     // o par errado sai como outra letra: NAXIO
     { n: 6, m: 4, ch: K1, r: 'NAVIO', errado: ['52', '14', '09', '78', '58'], d: 'Um par está errado. Monte o código certo.' },
   ];
+  FASES.forEach(f => { f.j = 'p'; f.k = f.n; });
+
+  /* ---------- cifra de César: a palavra vem cifrada e as tampinhas têm letras ---------- */
+  const ABC = LETRAS.slice(0, 26), gira = (x, k) => ABC[((ABC.indexOf(x) + k) % 26 + 26) % 26], cesar = (txt, k) => [...txt].map(x => gira(x, k)).join('');
+  const MUNDOS_C = ['Exemplo', 'Roda', 'Chave', 'Contar', 'Detetive'];
+  // n: número nas marcas da folha; k: número da fase; ch: a chave; d: frase da folha; da: frase do aplicativo, se for outra
+  const CESAR = [
+    { n: 10, k: 0, m: 0, ch: 3, r: 'BOLA', d: 'Assim fica a folha resolvida.', da: 'Ache a letra secreta fora. Leia a original dentro.' },
+    { n: 11, k: 1, m: 1, ch: 2, r: 'SOL', d: 'Ache a letra secreta fora. Leia a original dentro.' },
+    { n: 12, k: 2, m: 1, ch: 3, r: 'GATO', d: 'Decifre a palavra com as tampinhas.', fim: 'Guarde este segredo e compare com o da fase 3.' },
+    { n: 13, k: 3, m: 2, ch: 5, r: 'GATO', d: 'A chave mudou e a roda girou.', da: 'Gire a roda até a chave 5.', fim: 'Mesma palavra, outra chave, outro segredo!' },
+    { n: 14, k: 4, m: 2, ch: 7, r: 'ESCOLA', d: 'Outra chave, outro segredo.', da: 'Gire a roda até a chave 7.' },
+    { n: 15, k: 5, m: 3, ch: 4, r: 'ZEBRA', d: 'Agora sem roda. Antes do A vem o Z.', da: 'Agora sem roda. Conte no alfabeto.' },
+    { n: 16, k: 6, m: 4, ch: 6, r: 'MARTE', d: 'Ninguém contou a chave. Pista: é um planeta.', da: 'Gire a roda e ache a chave. Pista: é um planeta.', fim: 'A chave era 6. Você quebrou o segredo sem ela!' },
+  ];
+  CESAR.forEach(f => { f.j = 'c'; f.s = cesar(f.r, f.ch); });
+  const lugares = f => f.j === 'c' ? LUGARES_C : LUGARES, porN = n => FASES.concat(CESAR).find(f => f.n === n);
+  function avaliarC(f, t) {
+    let fim = 0; for (let i = 0; i < 12; i++) if (t[i]) fim = i + 1;
+    const lista = Array.from({ length: Math.max(fim, f.r.length) }, (_, i) => { const x = t[i] || '', ok = f.r[i], dif = x && x !== '?' && ok ? (ABC.indexOf(x) - ABC.indexOf(ok) + 26) % 26 : 0;
+      return { l: x, x: x === '?' ? '' : x, tipo: !x ? 'vazio' : x === '?' ? 'ilegivel' : !ok ? 'sobra' : x === ok ? 'certo' : dif === f.ch ? 'igual' : dif === 2 * f.ch ? 'frente' : dif === 1 ? 'falta1' : dif === 25 ? 'passou1' : 'outro' }; });
+    const ruim = lista.findIndex(p => p.tipo !== 'certo'); return { lista, saiu: lista.map(p => p.x || (p.tipo === 'vazio' ? '_' : '?')).join(''), certo: ruim < 0, ruim, ilegivel: lista.some(p => p.tipo === 'ilegivel') };
+  }
+  function dicaC(f, a) {
+    if (a.certo) return 'Segredo decifrado!'; const i = a.ruim, p = a.lista[i], n = `${i + 1}ª letra`, volta = `volte ${f.ch} ${f.ch > 1 ? 'letras' : 'letra'}`;
+    const geral = { vazio: `Falta a ${n}.`, ilegivel: `Não li a ${n}. Toque na tampinha com ? ou leia de novo.`, sobra: 'Tem tampinha a mais. Tire o que sobrou.' }[p.tipo]; if (geral) return geral;
+    if (f.m === 4) { // sem entregar a chave
+      const ks = a.lista.map((q, j) => q.x && f.s[j] ? (ABC.indexOf(f.s[j]) - ABC.indexOf(q.x) + 26) % 26 : -1).filter(k => k >= 0);
+      return ks.length > 1 && ks.every(k => k === ks[0]) ? (ks[0] ? `Com a chave ${ks[0]} não sai um planeta. Tente outra.` : 'Esta ainda é a palavra secreta. Gire a roda.') : 'A chave é a mesma para todas as letras. Confira uma por uma.'; }
+    return { igual: `A ${n} ainda é a secreta. No alfabeto, ${volta}.`, frente: `Na ${n}, você andou para a frente. Para decifrar, ${volta}.`, falta1: `Quase! Na ${n}, volte mais uma.`, passou1: `Quase! Na ${n}, você voltou uma a mais.`, outro: `Confira a ${n}: ache o ${f.s[i]} e ${volta}.` }[p.tipo];
+  }
   // compara as tampinhas (12 textos: '0'..'9', '' vazio, '?' ilegível) com a resposta da fase
   function avaliar(f, t) {
+    if (f.j === 'c') return avaliarC(f, t);
     const certo = cifrar(f.r, f.ch), pares = Array.from({ length: 6 }, (_, i) => [t[2 * i] || '', t[2 * i + 1] || '']);
     let fim = 0; pares.forEach((p, i) => { if (p[0] || p[1]) fim = i + 1; });
     const lista = pares.slice(0, f.m === 3 ? fim : Math.max(fim, certo.length)).map(([l, c], i) => { const ok = certo[i], p = l + c, x = l.length + c.length === 2 && p.indexOf('?') < 0 ? letra(p, f.ch) : '';
@@ -38,11 +71,12 @@
   }
   // uma frase que ensina, sobre o primeiro par errado
   function dica(f, a) {
+    if (f.j === 'c') return dicaC(f, a);
     const n = ['1º', '2º', '3º', '4º', '5º', '6º']; if (a.certo) return 'Mensagem certa!'; const i = a.ruim; if (i < 0) return f.m === 3 ? 'Ainda falta alguma letra.' : 'Faltam tampinhas.';
     const p = a.lista[i], alvo = f.m === 3 ? 'da resposta' : 'da letra ' + f.r[i], onde = `No ${n[i]} par`;
     return { vazio: `Falta o ${n[i]} par.`, metade: `${onde} falta uma tampinha. Cada letra usa duas.`, ilegivel: `Não li o ${n[i]} par. Toque na tampinha com ? ou leia de novo.`, trocado: `${onde}, a ordem está trocada. Primeiro a linha, depois a coluna.`,
       fora: `${onde}, ${f.ch.l.indexOf(p.l) < 0 ? `não existe a linha ${p.l}` : `não existe a coluna ${p.c}`} nesta grade.`, coluna: `${onde}, a linha está certa. Confira a coluna.`, linha: `${onde}, a coluna está certa. Confira a linha.`, outro: `Confira o ${n[i]} par: procure de novo a linha e a coluna ${alvo}.`, sobra: 'Tem tampinha a mais. Tire o que sobrou.' }[p.tipo];
   }
-  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, dica, LUGARES, MARCA, MARCAS, BITS, MUNDOS, FASES };
+  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, dica, LUGARES, LUGARES_C, lugares, MARCA, MARCAS, BITS, MUNDOS, FASES, ABC, cesar, MUNDOS_C, CESAR, porN };
   if (typeof module !== 'undefined') module.exports = api; else raiz.CIFRA = api;
 })(this);

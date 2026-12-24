@@ -1,9 +1,9 @@
-// Leitor da folha: acha as quatro marcas, calcula onde fica cada lugar e diz o número de cada tampinha.
+// Leitor da folha: acha as quatro marcas, calcula onde fica cada lugar e diz o que há em cada tampinha.
 // A cor da tampinha não entra em nenhuma regra. Tudo roda no aparelho.
 (function (raiz) {
   const C = typeof require !== 'undefined' ? require('../gerador/cifra.js') : raiz.CIFRA;
   const IDS = new Map();
-  C.FASES.forEach(f => { for (let c = 0; c < 4; c++) for (let g = 0, b = C.BITS[4 * f.n + c]; g < 4; g++) { IDS.set(b, { fase: f.n, canto: c, giro: g }); b = girar(b); } });
+  C.FASES.concat(C.CESAR).forEach(f => { for (let c = 0; c < 4; c++) for (let g = 0, b = C.BITS[4 * f.n + c]; g < 4; g++) { IDS.set(b, { fase: f.n, canto: c, giro: g }); b = girar(b); } });
   // gira o desenho 4 x 4 um quarto de volta (sentido horário)
   function girar(b) { let o = 0; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) o = o << 1 | (b >> (15 - ((3 - x) * 4 + y)) & 1); return o; }
 
@@ -68,20 +68,20 @@
     for (let i = 0; i < 3 * n; i++) o[i] = (Math.min(255, Math.max(0, Math.floor(o[i] * k + 128))) - 128) / 32; return o; }
 
   /* ---------- rede ---------- */
-  let P = null;
-  function carregar(j) { const bin = typeof atob !== 'undefined' ? Uint8Array.from(atob(j.b), c => c.charCodeAt(0)) : Buffer.from(j.b, 'base64'), q = new Int8Array(bin.buffer, bin.byteOffset, bin.length); let o = 0; P = j.l.map(([f, e]) => { const n = f.reduce((a, b) => a * b, 1), v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = q[o++] * e; return { f, v }; }); }
+  const REDES = {}; // uma rede por jogo: p (números) e c (letras)
+  function carregar(j, jogo = 'p') { const bin = typeof atob !== 'undefined' ? Uint8Array.from(atob(j.b), c => c.charCodeAt(0)) : Buffer.from(j.b, 'base64'), q = new Int8Array(bin.buffer, bin.byteOffset, bin.length); let o = 0; REDES[jogo] = j.l.map(([f, e]) => { const n = f.reduce((a, b) => a * b, 1), v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = q[o++] * e; return { f, v }; }); }
   function conv(x, ci, n, W, b) { const co = W.f[0], h = n >> 1, o = new Float32Array(co * h * h), p = n + 2, E = new Float32Array(ci * p * p), t = new Float32Array(n * n); for (let c = 0; c < ci; c++) for (let y = 0; y < n; y++) E.set(x.subarray((c * n + y) * n, (c * n + y + 1) * n), c * p * p + (y + 1) * p + 1);
     for (let k = 0, w = 0; k < co; k++) { t.fill(b.v[k]); for (let c = 0; c < ci; c++, w += 9) { const a = W.v, a0 = a[w], a1 = a[w + 1], a2 = a[w + 2], a3 = a[w + 3], a4 = a[w + 4], a5 = a[w + 5], a6 = a[w + 6], a7 = a[w + 7], a8 = a[w + 8]; for (let y = 0; y < n; y++) for (let z = 0, i = c * p * p + y * p, j = y * n; z < n; z++, i++, j++) t[j] += a0 * E[i] + a1 * E[i + 1] + a2 * E[i + 2] + a3 * E[i + p] + a4 * E[i + p + 1] + a5 * E[i + p + 2] + a6 * E[i + 2 * p] + a7 * E[i + 2 * p + 1] + a8 * E[i + 2 * p + 2]; }
       for (let y = 0; y < h; y++) for (let z = 0; z < h; z++) { const i = 2 * y * n + 2 * z; o[(k * h + y) * h + z] = Math.max(0, t[i], t[i + 1], t[i + n], t[i + n + 1]); } } return o; }
   const densa = (x, W, b) => { const [s, e] = W.f, o = new Float32Array(s); for (let i = 0; i < s; i++) { let a = b.v[i]; for (let j = 0; j < e; j++) a += W.v[i * e + j] * x[j]; o[i] = a; } return o; };
-  function rede(x) { x = conv(x, 3, 40, P[0], P[1]); x = conv(x, P[0].f[0], 20, P[2], P[3]); x = conv(x, P[2].f[0], 10, P[4], P[5]); x = densa(x, P[6], P[7]).map(v => Math.max(0, v)); x = densa(x, P[8], P[9]); const m = Math.max(...x), e = x.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }
+  function rede(x, P = REDES.p) { x = conv(x, 3, 40, P[0], P[1]); x = conv(x, P[0].f[0], 20, P[2], P[3]); x = conv(x, P[2].f[0], 10, P[4], P[5]); x = densa(x, P[6], P[7]).map(v => Math.max(0, v)); x = densa(x, P[8], P[9]); const m = Math.max(...x), e = x.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }
 
   const OLHAR = [[0, 0], [1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]];
   // lê a imagem. olhares: quantas vezes olha cada lugar (1 ao vivo, 5 na foto)
-  function ler(im, olhares = 1) { const f = acharFolha(im); if (!f.H) return f; const T = topo(f.H, im.width, im.height);
-    f.T = T; f.p = C.LUGARES.map(l => { const s = new Float32Array(12); for (let k = 0; k < olhares; k++) rede(recorte(im, T, l.x + OLHAR[k][0], l.y + OLHAR[k][1])).forEach((v, i) => s[i] += v / olhares); return s; }); f.lugares = f.p.map(resumo); return f; }
-  // d: '0'..'9', '' (vazio) ou '?' (não deu para ler)
-  function resumo(s) { let k = 0; for (let i = 1; i < 12; i++) if (s[i] > s[k]) k = i; return { d: k === 11 || s[k] < .75 ? '?' : k === 10 ? '' : String(k), c: s[k] }; }
+  function ler(im, olhares = 1) { const f = acharFolha(im); if (!f.H) return f; const F = C.porN(f.fase), P = REDES[F.j], n = P[9].f[0]; const T = topo(f.H, im.width, im.height);
+    f.T = T; f.p = C.lugares(F).map(l => { const s = new Float32Array(n); for (let k = 0; k < olhares; k++) rede(recorte(im, T, l.x + OLHAR[k][0], l.y + OLHAR[k][1]), P).forEach((v, i) => s[i] += v / olhares); return s; }); f.lugares = f.p.map(resumo); return f; }
+  // d: o que está na tampinha, '' (vazio) ou '?' (não deu para ler). As duas últimas saídas da rede são vazio e outro
+  function resumo(s) { const n = s.length; let k = 0; for (let i = 1; i < n; i++) if (s[i] > s[k]) k = i; return { d: k === n - 1 || s[k] < .75 ? '?' : k === n - 2 ? '' : n > 12 ? C.ABC[k] : String(k), c: s[k] }; }
   const api = { ler, resumo, carregar, acharFolha, levar, recorte, topo, rede };
   if (typeof module !== 'undefined') module.exports = api; else raiz.LEITOR = api;
 })(this);

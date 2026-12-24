@@ -4,7 +4,15 @@ import numpy as np, cv2, json, glob, math, random, os
 from PIL import Image, ImageDraw, ImageFont
 T=os.environ['TRAB']+'/'
 MM=150/25.4
-LUG=[(26.9+(k%6)*29.8+(k%6)//2*3.6, 215 if k<6 else 252) for k in range(12)]
+JOGO=os.environ.get('JOGO','p') # p: numeros, c: letras (cifra de Cesar)
+ALFA='0123456789' if JOGO=='p' else 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+LUG=[(26.9+(k%6)*(29.8 if JOGO=='p' else 31.24)+((k%6)//2*3.6 if JOGO=='p' else 0), 215 if k<6 else 252) for k in range(12)]
+MAOS=sorted(glob.glob(T+'maos/*.ttf')) # fontes de letra de mao (uma em cada seis so entra no teste)
+def letra_mao(ch,r,teste):
+    f=r.choice([a for i,a in enumerate(MAOS) if (i%6==5)==teste]);im=Image.new('L',(S*2,S*2));ImageDraw.Draw(im).text((S,S),ch,font=fonte(f,S),fill=255,anchor='mm');m=np.asarray(im,np.float32)/255;y,x=np.nonzero(m>.3);m=m[y.min():y.max()+1,x.min():x.max()+1]
+    h=S*r.uniform(.42,.6);k=h/m.shape[0];w=min(m.shape[1]*k*r.uniform(.85,1.2),S*.68);m=cv2.resize(m,(max(3,int(w)),int(h)),interpolation=cv2.INTER_AREA);o=np.zeros((S,S),np.float32);y0=int(S*.44-h/2);x0=int(S/2-w/2);o[y0:y0+m.shape[0],x0:x0+m.shape[1]]=m
+    d=[cv2.resize(np.random.normal(0,1,(4,4)).astype(np.float32),(S,S),interpolation=cv2.INTER_CUBIC)*r.uniform(0,4.5) for _ in range(2)];yy,xx=np.mgrid[0:S,0:S].astype(np.float32);o=cv2.remap(o,xx+d[0],yy+d[1],cv2.INTER_LINEAR);n=r.choice([0,3,3,5,5,7,9]) # mao tremida e caneta de varias grossuras
+    return np.clip(cv2.dilate(o,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n)))*1.5,0,1) if n else np.clip(o*1.5,0,1)
 MARCAS=[(12,183),(188,183),(188,279),(12,279)]
 OUTRAS=sorted(glob.glob('/usr/share/fonts/truetype/*/*Bold.ttf'));OUTRAS=[f for f in OUTRAS if any(s in f for s in('DejaVuSans','FreeSansBold','LiberationSans','LiberationSerif','Carlito','Caladea','JetBrains'))]+[T+'gabarito-700.ttf']
 _c={}
@@ -28,6 +36,12 @@ def desenho(ch,r,tipo,teste):
     elif tipo=='fonte':
         q=r.uniform(15,20)*k;y=r.uniform(4.5,6)*k;d.text((S/2,S/2+y),ch,font=fonte(r.choice(OUTRAS),int(q)),fill=255,anchor='ms');w=r.uniform(4,7)*k;d.rectangle([S/2-w,S/2+y+1.6*k,S/2+w,S/2+y+r.uniform(2.8,3.8)*k],fill=255)
     else:
+        if JOGO=='c':
+            m=letra_mao(ch,r,teste)
+            if tipo=='maosem':m=np.roll(m,int(S*.06),0)
+            else:
+                y=S*r.uniform(.78,.84);p=[(S*r.uniform(.24,.32),y+S*r.uniform(-.03,.03)),(S*.5,y+S*r.uniform(-.02,.02)),(S*r.uniform(.68,.76),y+S*r.uniform(-.03,.03))];cv2.polylines(m,[np.int32(np.array(p)*16)],False,1.,r.randint(5,10),cv2.LINE_AA,4)
+            return m
         a=mnist(int(ch),teste);g=a[r.randrange(len(a))];g=g/(g.max() or 1);n=int(S*r.uniform(.72,.92));g=np.clip((cv2.resize(g,(n,n),interpolation=cv2.INTER_CUBIC)-.3)*4,0,1);m=np.zeros((S,S),np.float32);o=(S-n)//2;up=int(S*(.07 if tipo=='mao' else 0));yy=max(0,o-up);m[yy:yy+n,o:o+n]=g[:min(n,S-yy)]
         if r.random()<.5:m=cv2.dilate(m,np.ones((r.choice([3,5]),)*2,np.uint8))
         if tipo=='mao':
@@ -59,7 +73,7 @@ def topo(ch,r,teste,tipo=None):
     if ch is None:
         q=r.random();m=np.zeros((S,S),np.float32)
         if q<.45 :
-            im=Image.new('L',(S,S));ImageDraw.Draw(im).text((S/2,S/2),r.choice('ABCDEFHKMNPRTWXY?&@'),font=fonte(r.choice(OUTRAS),int(S*r.uniform(.45,.7))),fill=255,anchor='mm');m=np.asarray(im,np.float32)/255
+            im=Image.new('L',(S,S));ImageDraw.Draw(im).text((S/2,S/2),r.choice('ABCDEFHKMNPRTWXY?&@' if JOGO=='p' else '34679?&@#%+=!*'),font=fonte(r.choice(OUTRAS),int(S*r.uniform(.45,.7))),fill=255,anchor='mm');m=np.asarray(im,np.float32)/255
         elif q<.6:
             for _ in range(3):cv2.line(m,(r.randrange(S),r.randrange(S)),(r.randrange(S),r.randrange(S)),1.,r.randint(3,9),cv2.LINE_AA)
     else:m=desenho(ch,r,tipo,teste)
@@ -70,11 +84,11 @@ def topo(ch,r,teste,tipo=None):
     o[...,:3]=np.clip(o[...,:3],0,1);return o,cor
 PG={}
 def pagina(n):
-    if n not in PG:PG[n]=cv2.imread(T+f'pg-{n+4:02d}.png')[...,::-1].astype(np.float32)/255
+    if n not in PG:PG[n]=cv2.imread(T+(f'pg-{n+4:02d}.png' if JOGO=='p' else f'pgc-{n-6:02d}.png'))[...,::-1].astype(np.float32)/255
     return PG[n]
 def foto(seed,teste=False,duro=.6,fase=None,codigo=None,tipo=None,tam=None,bom=False):
     """devolve imagem RGB 0..1, homografia folha(mm)->pixel, e o que ha em cada um dos 12 lugares"""
-    r=random.Random(seed);np.random.seed(seed%2**31);fase=r.randint(1,6) if fase is None else fase
+    r=random.Random(seed);np.random.seed(seed%2**31);fase=r.randint(1,6)+(10 if JOGO=='c' else 0) if fase is None else fase
     W,Hh=tam or r.choice([(960,1280),(1080,1440),(720,1280),(1280,960)])
     # camera: posicao de cima com inclinacao
     f=max(W,Hh)*r.uniform(.72,1.0);ocupa=r.uniform(.72,.96);esc=min(W/196,Hh/116)*ocupa;dist=f/esc
@@ -91,7 +105,7 @@ def foto(seed,teste=False,duro=.6,fase=None,codigo=None,tipo=None,tam=None,bom=F
     m=cv2.warpPerspective(np.ones(pg.shape[:2],np.float32),pp,(W,Hh))[...,None];img=img*(1-m)+cv2.warpPerspective(pg,pp,(W,Hh),flags=cv2.INTER_LINEAR)*m*r.uniform(.9,1)
     if codigo is None:
         k=r.random();codigo=[]
-        for i in range(12):codigo.append(None if r.random()<.22 else ('x' if r.random()<.06 else str(r.randrange(10))))
+        for i in range(12):codigo.append(None if r.random()<.22 else ('x' if r.random()<.06 else r.choice(ALFA)))
     h=r.triangular(4,18,12.5);sa=r.uniform(0,6.3);sl=r.uniform(.1,.8);sf=r.uniform(.15,.5)
     circ=lambda H,x,y,rad:np.int32(np.round(cv2.perspectiveTransform(np.float32([[[x+rad*math.cos(a),y+rad*math.sin(a)] for a in np.linspace(0,2*math.pi,40,endpoint=False)]]),H)[0]*16))
     pos=[]

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Criptampa</title>
-<meta name="claude:search" content="Criptampa: aplicativo de criptografia com tampinhas para a escola. A pessoa cifra palavras numa grade 6 x 6 com letras e números, e o app confere por foto ou na tela, par por par. Fundo claro, peças em 3D e um mascote que é uma tampinha-cadeado e se abre quando a mensagem está certa. Usa a cifra do quadrado de Políbio.">
+<meta name="claude:search" content="Criptampa: aplicativo de criptografia com tampinhas para a escola. São dois jogos: com tampinhas numeradas, a pessoa cifra palavras numa grade 6 x 6 (quadrado de Políbio); com tampinhas de letras, decifra palavras com uma roda (cifra de César). O app reconhece a folha e confere por foto ou na tela. Fundo claro, peças em 3D e um mascote que é uma tampinha-cadeado e se abre quando a mensagem está certa.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 14V9a6 6 0 0 1 12 0v5' fill='none' stroke='%23314750' stroke-width='3.400'/%3E%3Ccircle cx='16' cy='20' r='11' fill='%230b7d85'/%3E%3Ccircle cx='16' cy='20' r='8' fill='%23fff'/%3E%3Ccircle cx='13' cy='18.500' r='2' fill='%230c1b20'/%3E%3Ccircle cx='19' cy='18.500' r='2' fill='%230c1b20'/%3E%3Cpath d='M13.500 22.500a2.600 2.600 0 0 0 5 0z' fill='%23ee5f12'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,15 @@ h2{font:700 clamp(28px,6vw,40px)/1.05 Gabarito,sans-serif;letter-spacing:-.02em}
 .tec button:nth-child(n+11){background:#fff;color:var(--lin);font:600 clamp(12px,3.500vw,15px)/1 Gabarito}.tec button>svg:not(.tp){width:50%}
 .barra{padding-top:14px}.barra>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.barra .bt{padding:0 10px}.barra .s{background:#fff;box-shadow:var(--sob),inset 0 0 0 1px var(--bd)}.barra [hidden]+.bt{grid-column:1/-1}
 
+/* letras: roda, alfabeto e lugares */
+.jg{display:inline-grid;grid-template-columns:1fr 1fr;background:#e3eeee;border-radius:30px;padding:5px;width:100%;max-width:440px;margin:0 0 14px}.jg button{min-height:52px;border-radius:26px;color:#33565c;transition:background .2s,color .2s}.jg [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:var(--sob)}
+.rd{background:#fff;border-radius:26px;box-shadow:var(--sob);padding:12px;position:relative;user-select:none;-webkit-user-select:none}.rd svg.w{display:block;width:100%;max-width:470px;margin:auto;touch-action:none;cursor:grab}.rd svg.w:active{cursor:grabbing}.rd text{font-family:Gabarito;text-anchor:middle;dominant-baseline:central}.rd .a{transition:transform .35s cubic-bezier(.3,1.2,.5,1)}.rd .gira .a{transition:none}
+.rd .ch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:48%;max-width:215px;pointer-events:none}.rd .ch>*{pointer-events:auto}.rd .ch span{display:block;color:var(--cz);font-size:15px;line-height:1}.rd .ch div{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-top:4px}.rd .ch b{font:800 clamp(38px,12vw,58px)/1 Gabarito;letter-spacing:-.03em}.rd .ch button{width:44px;height:44px;border-radius:50%;background:var(--nev);color:var(--lin);display:grid;place-items:center}.rd .ch svg{width:22px}
+.fx{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.fx b{aspect-ratio:1/1.080;border-radius:10px;background:var(--nev);display:grid;place-items:center;font:700 clamp(18px,5.600vw,26px)/1 Gabarito}.fx .x{background:var(--lin);color:#fff}.fx i{display:grid;place-items:center;color:var(--col)}.fx svg{width:68%}.rd p{color:var(--cz);font-size:16px;margin:0 4px 10px;line-height:1.3}.rd p b{color:var(--col);font-weight:700}
+.uns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 5px;margin:14px 0}.uns.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.un{text-align:center;border-radius:18px;padding:6px 3px 7px}.un.er{background:#fbe5de}.un>b{display:block;font:800 25px/1 Gabarito;color:var(--lin);margin-bottom:7px}.un button{aspect-ratio:1;width:100%;border-radius:50%;padding:0;display:grid;place-items:center}.un .v{border:2px dashed #e6a07a}.un .at{outline:3px solid var(--ink);outline-offset:1px}.un .tp{transform:scale(1.06)}
+.tec.abc{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px 5px;padding:12px 9px}.tec.abc button:nth-child(n+11){background:none}.tec.abc button:nth-child(n+27){background:#fff}
+#fest .cx .sg{font:800 58px/1 Gabarito;opacity:.75}#fest .cx svg{width:34px;opacity:.75}
+
 /* câmera, avisos, acerto */
 #cam{position:fixed;inset:0;background:#04161c;z-index:5}#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#cam .av{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);top:22px;background:rgba(4,22,28,.86);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:13px 20px;font-size:18px;font-weight:600;line-height:1.25;text-align:center}#cam .bt{position:absolute;bottom:26px;left:50%;width:160px;margin-left:-80px;background:#fff;color:var(--ink)}
 #lendo{position:fixed;inset:0;background:rgba(255,255,255,.96);z-index:6;display:grid;place-content:center;justify-items:center;gap:10px;font:700 23px Gabarito}#lendo img{width:170px;height:212px;object-fit:contain;animation:pula .6s ease-in-out infinite alternate}
@@ -74,23 +83,24 @@ h2{font:700 clamp(28px,6vw,40px)/1.05 Gabarito,sans-serif;letter-spacing:-.02em}
 .mundos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}.mundo{padding:32px}.mundo>img{width:220px;height:220px;right:-4px;top:-14px}.mundo>div:first-of-type{min-height:150px;padding-right:190px}.mundo h3{font-size:36px}
 .quem{grid-template-columns:300px minmax(0,1fr);justify-items:start;align-items:center;gap:40px;margin-top:64px}.quem img{width:300px;height:300px}
 .foto{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:40px;padding:44px;margin-top:22px}
-.mesa{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:start}.gr{padding:18px;gap:6px}.gr>*{aspect-ratio:1/.8;font-size:27px}.pares{margin-top:0}.tec{padding:20px 18px;gap:12px}
+.mesa{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:start}.gr{padding:18px;gap:6px}.gr>*{aspect-ratio:1/.8;font-size:27px}.pares{margin-top:0}.tec{padding:20px 18px;gap:12px}.tec.abc{padding:18px 14px;gap:9px}.rd{padding:18px}.uns{margin-top:0}.fx b{font-size:25px}
 #jogo{padding-bottom:44px}.barra{padding-top:20px}
 #avi{place-items:center}#avi>div{border-radius:32px}}
-@media(min-width:980px){.capa>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);justify-items:start;text-align:left;grid-template-rows:1fr auto auto auto 1fr;column-gap:10px;padding:20px 40px 10px;min-height:min(720px,92vh)}.capa>div>*{grid-column:1}.logo{width:100%;max-width:480px;align-self:end}.capa>div>img{grid-column:2;grid-row:1/6;width:108%;align-self:center;margin:0}.acoes{grid-template-columns:1fr 1fr;margin-top:30px;align-self:start}.capa .bt{padding:0 12px}}
+@media(min-width:980px){.capa>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);justify-items:start;text-align:left;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:10px;padding:20px 40px 10px;min-height:min(720px,92vh)}.capa>div>*{grid-column:1}.logo{width:100%;max-width:480px;align-self:end}.capa>div>img{grid-column:2;grid-row:1/7;width:108%;align-self:center;margin:0}.acoes{grid-template-columns:1fr 1fr;margin-top:30px;align-self:start}.jg{margin:26px 0 0}.acoes{margin-top:16px!important}.capa .bt{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="ini">
-  <header class="capa"><div><h1 class="logo">/*LOGO*/</h1><p>Mensagens secretas com tampinhas</p><p>Cada letra vira duas tampinhas: linha e coluna.</p><img src="{{hero}}" width="1460" height="879" alt="Grade de letras em 3D com o B aceso na linha 1, coluna 2, as tampinhas 1 e 2 e o mascote, uma tampinha que é um cadeado">
+  <header class="capa"><div><h1 class="logo">/*LOGO*/</h1><p>Mensagens secretas com tampinhas</p><p id="sub"></p><img id="heroi" width="1460" height="879" alt="">
+  <div class="jg" role="group" aria-label="Escolha o jogo"><button data-j="p">Números</button><button data-j="c">Letras</button></div>
   <div class="acoes"><button class="bt p" id="bcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg>Ler a folha</button>
   <label class="bt s">Usar uma foto<input type="file" accept="image/*" id="f1" aria-label="Usar uma foto"></label></div></div></header>
   <main class="corpo"><div class="eixo"><h2>Escolha uma missão</h2><div class="mundos" id="fases"></div>
   <section class="foto"><div><h2>Sem folha por perto?</h2><p>Veja o leitor trabalhar em uma foto simulada.</p></div><div class="par2" id="ex"></div></section>
-  <section class="quem"><img src="{{tocha}}" alt="Duas tochas acesas"><div><h2>De onde veio a ideia?</h2><p>De Políbio, um historiador grego. Há mais de 2.100 anos, ele descreveu como enviar mensagens de longe com tochas: as da esquerda diziam em qual tábua procurar, e as da direita, qual letra. Aqui, as tochas viraram tampinhas.</p></div></section></div></main></div>
+  <section class="quem" id="quem"></section></div></main></div>
 <div id="jogo" hidden><main class="eixo"><div class="top"><button id="volta" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mu"></b><span id="mn"></span></div>
   <div class="tit"><h1 id="fn"></h1><strong id="pal"></strong></div><p class="dica" id="di"></p>
   <div id="msg" class="msg" role="status" hidden></div><div id="perg" class="perg" hidden></div>
-  <div class="mesa"><div class="gr" id="gr"></div><div><div class="pares" id="pares"></div><div class="tec" id="tec"></div>
+  <div class="mesa"><div><div class="gr" id="gr"></div><div class="rd" id="rd" hidden></div></div><div><div class="pares" id="pares"></div><div class="tec" id="tec"></div>
   <div class="barra"><div><button class="bt p" id="conf">Conferir</button><button class="bt s" id="bcam2">Ler a folha</button></div></div></div></div></main></div>
 <div id="cam" hidden><video playsinline muted></video><canvas></canvas><div class="av" role="status"></div><button class="bt" id="fcam">Fechar</button></div>
 <div id="lendo" hidden><img src="{{fechado}}" alt="">Lendo as tampinhas…</div>
@@ -100,51 +110,83 @@ h2{font:700 clamp(28px,6vw,40px)/1.05 Gabarito,sans-serif;letter-spacing:-.02em}
 <script>/*LEITOR*/</script>
 <script>
 {
-const $ = i => document.getElementById(i), C = CIFRA, L = LEITOR, REDE = /*PESOS*/null, EXEMPLOS = /*EXEMPLOS*/[];
-L.carregar(REDE);
+const $ = i => document.getElementById(i), C = CIFRA, L = LEITOR, EXEMPLOS = /*EXEMPLOS*/{};
+L.carregar(/*PESOS*/null); L.carregar(/*PESOS_LETRAS*/null, 'c');
 
 const IMG = /*IMG*/{};
 const tampa = d => d === '?' ? '<span class="tp duv">?</span>' : `<span class="tp t${d}"></span>`;
-$('ex').innerHTML = ['BOLA certa', 'BOLA com erro'].map((t, i) => `<button data-ex="${i}"><img alt="" src="${EXEMPLOS[i]}"><span>${t}</span></button>`).join('');
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-let f = null, t = [], sel = 0, res = null, foco = -1, novo = -1, feitas = new Set();
+let jogo = location.hash === '#letras' ? 'c' : 'p', f = null, t = [], sel = 0, res = null, foco = -1, novo = -1, feitas = new Set();
 try { feitas = new Set(JSON.parse(localStorage.getItem('criptampa-feitas') || '[]')); } catch (e) {}
 window.claude?.hot?.snapshot?.(() => ({ n: f && f.n, t, sel }));
 
-const MUNDO = [0, ['Troque letras por números.', '#dcf0f0'], ['Os números da grade mudam.', '#fff0c8'], ['Troque números por letras.', '#ffe3d6'], ['Descubra o par errado.', '#e9e4fb']];
-function inicio() { f = null; $('jogo').hidden = true; $('ini').hidden = false;
-  $('fases').innerHTML = [1, 2, 3, 4].map(m => `<section class="mundo" style="--fd:${MUNDO[m][1]}"><img src="${IMG['m' + m]}" alt=""><div><h3>${C.MUNDOS[m]}</h3><p>${MUNDO[m][0]}</p></div><div class="fases">${C.FASES.filter(x => x.m === m).map(x => `<button data-n="${x.n}" class="${feitas.has(x.n) ? 'ok' : ''}"><span>Fase ${x.n}</span><em>${m === 3 ? C.cifrar(x.q, x.ch).slice(0, 3).join(' ') + '…' : x.r}</em>${feitas.has(x.n) ? '<i role="img" aria-label="Fase vencida"></i>' : ''}</button>`).join('')}</div></section>`).join(''); }
-function abrir(n, codigo) { f = C.FASES.find(x => x.n === n); t = codigo ? [...codigo] : Array(12).fill(''); sel = Math.max(0, t.indexOf('')); res = null; foco = -1; $('msg').hidden = true; $('ini').hidden = true; $('jogo').hidden = false;
-  $('mu').textContent = f.m ? 'Mundo ' + f.m : 'Criptampa'; $('mn').textContent = C.MUNDOS[f.m]; $('fn').innerHTML = f.m ? `Fase <b>${f.n}</b>` : 'Exemplo'; $('pal').textContent = f.m === 3 ? '?' : f.r; $('di').textContent = f.m ? f.d : 'Primeiro a linha, depois a coluna.';
+const CORES = [0, '#dcf0f0', '#fff0c8', '#ffe3d6', '#e9e4fb'];
+const JOGOS = {
+  p: { sub: 'Cada letra vira duas tampinhas: linha e coluna.', heroi: 'hero', alt: 'Grade de letras em 3D com o B aceso na linha 1, coluna 2, as tampinhas 1 e 2 e o mascote, uma tampinha que é um cadeado', fases: C.FASES, mundos: C.MUNDOS, ico: 'm', frases: [0, 'Troque letras por números.', 'Os números da grade mudam.', 'Troque números por letras.', 'Descubra o par errado.'], img: 'tocha',
+    quem: 'De Políbio, um historiador grego. Há mais de 2.100 anos, ele descreveu como enviar mensagens de longe com tochas: as da esquerda diziam em qual tábua procurar, e as da direita, qual letra. Aqui, as tochas viraram tampinhas.' },
+  c: { sub: 'A palavra chega em segredo. Você monta a original.', heroi: 'heroc', alt: 'Roda de letras em 3D na chave 3, com o D de fora junto do A de dentro, as tampinhas S, O e L e o mascote, uma tampinha que é um cadeado', fases: C.CESAR, mundos: C.MUNDOS_C, ico: 'c', frases: [0, 'Leia a letra original na roda.', 'A roda gira e o segredo muda.', 'Volte as letras no alfabeto.', 'Descubra a chave.'], img: 'louros',
+    quem: 'De Júlio César, um general romano. Há mais de 2.000 anos, ele escondia suas mensagens trocando cada letra pela que vem três casas depois: A virava D. Quem recebia voltava três casas para ler.' } };
+function inicio() { if (f) jogo = f.j; f = null; $('jogo').hidden = true; $('ini').hidden = false; const J = JOGOS[jogo], h = $('heroi');
+  document.querySelectorAll('[data-j]').forEach(b => b.setAttribute('aria-pressed', b.dataset.j === jogo)); $('sub').textContent = J.sub; if (h.dataset.v !== jogo) { h.dataset.v = jogo; h.src = IMG[J.heroi]; h.alt = J.alt; h.style.animation = 'none'; void h.offsetWidth; h.style.animation = ''; }
+  $('ex').innerHTML = ['BOLA certa', 'BOLA com erro'].map((x, i) => `<button data-ex="${i}"><img alt="" src="${EXEMPLOS[jogo][i]}"><span>${x}</span></button>`).join('');
+  $('quem').innerHTML = `<img src="${IMG[J.img]}" alt=""><div><h2>De onde veio a ideia?</h2><p>${J.quem}</p></div>`;
+  $('fases').innerHTML = [1, 2, 3, 4].map(m => `<section class="mundo" style="--fd:${CORES[m]}"><img src="${IMG[J.ico + m]}" alt=""><div><h3>${J.mundos[m]}</h3><p>${J.frases[m]}</p></div><div class="fases">${J.fases.filter(x => x.m === m).map(x => `<button data-n="${x.n}" class="${feitas.has(x.n) ? 'ok' : ''}"><span>Fase ${x.k}</span><em>${x.j === 'c' ? x.s : m === 3 ? C.cifrar(x.q, x.ch).slice(0, 3).join(' ') + '…' : x.r}</em>${feitas.has(x.n) ? '<i role="img" aria-label="Fase vencida"></i>' : ''}</button>`).join('')}</div></section>`).join(''); }
+document.querySelector('.jg').onclick = e => { const b = e.target.closest('[data-j]'); if (b) { jogo = b.dataset.j; try { history.replaceState(null, '', jogo === 'c' ? '#letras' : '#numeros'); } catch (e) {} inicio(); } };
+const tecla = d => `<button data-d="${d}" aria-label="Tampinha ${d}">${tampa(d)}</button>`, APAGA = '<button data-d="b" aria-label="Apagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h12v14H9l-6-7zM12.500 9.500l5 5m0-5l-5 5"/></svg></button><button data-d="l">Limpar</button>';
+const cabe = () => f.j === 'c' ? f.r.length : f.m === 3 ? 12 : f.r.length * 2; // quantos lugares a fase usa
+function abrir(n, codigo) { f = C.porN(n); t = codigo ? [...codigo] : Array(12).fill(''); sel = Math.max(0, t.indexOf('')); res = null; foco = -1; $('msg').hidden = true; $('ini').hidden = true; $('jogo').hidden = false;
+  $('mu').textContent = f.m ? 'Mundo ' + f.m : 'Criptampa'; $('mn').textContent = JOGOS[f.j].mundos[f.m]; $('fn').innerHTML = f.m ? `Fase <b>${f.k}</b>` : 'Exemplo'; $('pal').textContent = f.j === 'c' ? f.s : f.m === 3 ? '?' : f.r; $('pal').style.color = f.j === 'c' ? 'var(--lin)' : ''; $('di').textContent = f.da || (f.m ? f.d : 'Primeiro a linha, depois a coluna.');
+  const c = f.j === 'c'; $('gr').hidden = c; $('rd').hidden = !c; $('tec').className = c ? 'tec abc' : 'tec'; $('tec').innerHTML = [...(c ? C.ABC : '1234567890')].map(tecla).join('') + APAGA; if (c) roda();
   const g = $('perg'); g.hidden = !(f.q || f.errado); g.innerHTML = (f.q ? f.q.split(' ').map(p => C.cifrar(p, f.ch)) : f.errado ? [f.errado] : []).map(p => `<div>${p.map(k => `<b><i>${k[0]}</i><u>${k[1]}</u></b>`).join('')}</div>`).join('');
   scrollTo(0, 0); desenhar(); }
-function desenhar() { const n = f.m === 3 ? 6 : f.r.length, a = res, alvo = foco >= 0 && a ? a.lista[foco] : null, L0 = alvo ? f.ch.l.indexOf(alvo.l) : -1, C0 = alvo ? f.ch.c.indexOf(alvo.c) : -1;
+
+/* ---------- roda de César: fora a letra secreta, dentro a original ---------- */
+let chave = 0, volta = 0; // volta: quanto a roda de dentro já girou, em casas
+const ANG = 360 / 26, pos = (i, r) => `transform:rotate(${i * ANG}deg) translate(0,${-r}px) rotate(${-i * ANG}deg)`;
+function roda() { const R = $('rd');
+  if (f.m === 3) { R.innerHTML = `<p>Volte <b>${f.ch} letras</b>. Antes do A vem o Z.</p><div class="fx">${[...C.ABC].map(x => `<b data-x="${x}">${x}</b>`).join('')}<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5M4 12h16"/></svg></i></div>`; return; }
+  chave = volta = f.m === 2 || f.m === 4 ? 0 : f.ch; let o = ''; for (let i = 0; i < 26; i++) { const a = (i + .5) * ANG * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a); o += `<path d="M${29 * s} ${29 * c}L${49.5 * s} ${49.5 * c}" stroke="#fff" stroke-opacity=".5" stroke-width=".35"/>`; }
+  R.innerHTML = `<svg class="w" viewBox="-50 -50 100 100" role="img" aria-label="Roda de letras"><defs><linearGradient id="rg" x2="0" y2="1"><stop stop-color="#128089"/><stop offset="1" stop-color="#095d63"/></linearGradient></defs><circle r="49.500" fill="url(#rg)"/><circle r="39" fill="#ffe3d2"/>${o}<circle r="28.500" fill="#fff"/><g class="mk"></g>${[...C.ABC].map((x, i) => `<text class="f" data-x="${x}" style="${pos(i, 44.2)}" font-size="7.600" font-weight="700" fill="#fff">${x}</text>`).join('')}${[...C.ABC].map((x, i) => `<text class="a" data-i="${i}" font-size="6.800" font-weight="700" fill="#0d1b20">${x}</text>`).join('')}</svg>
+    <div class="ch"><span>Chave</span><div><button data-g="-1" aria-label="Diminuir a chave"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg></button><b role="status"></b><button data-g="1" aria-label="Aumentar a chave"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button></div></div>`;
+  const W = R.querySelector('svg.w'), ang = e => { const q = W.getBoundingClientRect(); return Math.atan2(e.clientX - q.left - q.width / 2, -(e.clientY - q.top - q.height / 2)) * 180 / Math.PI; }; let u = null;
+  W.onpointerdown = e => { u = ang(e); W.setPointerCapture(e.pointerId); W.classList.add('gira'); }; W.onpointermove = e => { if (u === null) return; let d = ang(e) - u; d -= Math.round(d / 360) * 360; u += d; volta += d / ANG; girou(); }; W.onpointerup = W.onpointercancel = () => { if (u === null) return; u = null; W.classList.remove('gira'); volta = Math.round(volta); girou(); };
+  R.querySelector('.ch').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { volta = Math.round(volta) + +b.dataset.g; girou(); } }; girou(); }
+function girou() { const R = $('rd'); chave = ((Math.round(volta) % 26) + 26) % 26; R.querySelectorAll('.a').forEach((e, i) => e.style.cssText = pos(i + volta, 33.8)); R.querySelector('.ch b').textContent = chave; }
+// acende só a letra secreta da vez: a original, quem acha é o estudante
+function acende() { const x = f.s[sel], R = $('rd'); if (f.m === 3) return R.querySelectorAll('.fx b').forEach(e => e.classList.toggle('x', e.dataset.x === x)); const i = C.ABC.indexOf(x), w = Math.PI / 26, p = (r, s) => `${r * Math.sin(s * w)} ${-r * Math.cos(s * w)}`;
+  R.querySelector('.mk').innerHTML = i < 0 ? '' : `<path transform="rotate(${i * ANG})" d="M${p(49.5, -1)}A49.500 49.500 0 0 1 ${p(49.5, 1)}L${p(39, 1)}A39 39 0 0 0 ${p(39, -1)}z" fill="#ffd257"/>`; R.querySelectorAll('.f').forEach(e => e.setAttribute('fill', e.dataset.x === x ? '#0d1b20' : '#fff')); }
+function desenharC() { const a = res, usa = Math.max(f.r.length, a ? a.lista.length : 0, t.reduce((m, d, i) => d ? i + 1 : m, 0)); acende(); $('pares').className = 'uns' + (usa < 6 ? ' n5' : '');
+  $('pares').innerHTML = Array.from({ length: usa }, (_, k) => { const d = t[k]; return `<div class="un ${a && k === a.ruim ? 'er' : ''}"><b>${f.s[k] || '&nbsp;'}</b><button data-k="${k}" class="${d ? 't' : 'v'} ${k === sel && !(a && a.certo) ? 'at' : ''} ${k === novo ? 'cai' : ''}" aria-label="${k + 1}ª letra${f.s[k] ? ', secreta ' + f.s[k] : ''}${d ? ', ' + d : ', vazio'}">${d ? tampa(d) : ''}</button></div>`; }).join('');
+  novo = -1; $('conf').hidden = !!a && a.certo; }
+
+function desenhar() { if (f.j === 'c') return desenharC(); $('pares').className = 'pares'; const n = f.m === 3 ? 6 : f.r.length, a = res, alvo = foco >= 0 && a ? a.lista[foco] : null, L0 = alvo ? f.ch.l.indexOf(alvo.l) : -1, C0 = alvo ? f.ch.c.indexOf(alvo.c) : -1;
   let g = '<span></span>' + [...f.ch.c].map((d, i) => `<span class="c ${alvo && C0 !== i ? 'apaga' : ''}">${d}</span>`).join('');
   for (let l = 0; l < 6; l++) { g += `<span class="l ${alvo && L0 !== l ? 'apaga' : ''}">${f.ch.l[l]}</span>`; for (let c = 0; c < 6; c++) g += `<span class="n ${l === L0 ? 'fl' : ''} ${c === C0 ? 'fc' : ''} ${l === L0 && c === C0 ? 'x' : ''}">${C.LETRAS[l * 6 + c]}</span>`; } $('gr').innerHTML = g;
   const usa = Math.max(n, a ? a.lista.length : 0, Math.ceil((t.reduce((m, d, i) => d ? i + 1 : m, 0)) / 2));
   $('pares').innerHTML = Array.from({ length: usa }, (_, i) => { const r = a && a.lista[i], bt = k => { const d = t[k]; return `<button data-k="${k}" class="${d ? 't' : 'v'} ${k === sel && !a ? 'at' : ''} ${k === novo ? 'cai' : ''}" aria-label="${k % 2 ? 'coluna' : 'linha'} do ${i + 1}º par${d ? ', ' + d : ', vazio'}">${d ? tampa(d) : k % 2 ? 'coluna' : 'linha'}</button>`; };
     return `<div class="par ${r ? (r.tipo === 'certo' ? 'ok' : i === a.ruim ? 'er' : '') : ''}"><div>${bt(2 * i)}${bt(2 * i + 1)}</div><b>${r ? (r.x || (r.tipo === 'vazio' ? '' : '?')) : f.m === 3 ? '' : f.r[i] || ''}</b></div>`; }).join('');
   novo = -1; $('conf').hidden = !!a && a.certo; }
-$('tec').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<button data-d="${d}" aria-label="Tampinha ${d}">${tampa(d)}</button>`).join('') + '<button data-d="b" aria-label="Apagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h12v14H9l-6-7zM12.500 9.500l5 5m0-5l-5 5"/></svg></button><button data-d="l">Limpar</button>';
-function conferir(festa = true) { const a = res = C.avaliar(f, t), m = $('msg'), esc = s => s.replace(/_/g, '·'); foco = a.certo ? -1 : a.ruim >= 0 && a.lista[a.ruim].x ? a.ruim : -1; m.hidden = false; m.className = 'msg' + (a.certo ? ' ok' : '');
+function conferir(festa = true) { const a = res = C.avaliar(f, t), m = $('msg'), esc = s => s.replace(/_/g, '·'); foco = a.certo || f.j === 'c' ? -1 : a.ruim >= 0 && a.lista[a.ruim].x ? a.ruim : -1; m.hidden = false; m.className = 'msg' + (a.certo ? ' ok' : '');
   const pal = [...esc(a.saiu)].map((x, i) => i === a.ruim ? `<i>${x}</i>` : x).join('');
-  m.innerHTML = `<img src="${IMG[a.certo ? 'aberto' : 'fechado']}" alt=""><div><div class="saiu"><strong>${pal || '·'}</strong>${a.certo || f.m === 3 ? '' : `<span>o certo é <b>${f.r}</b></span>`}</div><p>${C.dica(f, a)}</p>${a.certo ? '<button id="rever">Ver o cadeado abrir</button>' : ''}</div>`;
+  m.innerHTML = `<img src="${IMG[a.certo ? 'aberto' : 'fechado']}" alt=""><div><div class="saiu"><strong>${pal || '·'}</strong>${a.certo || f.j === 'c' || f.m === 3 ? '' : `<span>o certo é <b>${f.r}</b></span>`}</div><p>${C.dica(f, a)}</p>${a.certo ? '<button id="rever">Ver o cadeado abrir</button>' : ''}</div>`;
+  if (f.j === 'c' && a.ruim >= 0) sel = a.ruim;
   if (a.certo) { feitas.add(f.n); try { localStorage.setItem('criptampa-feitas', JSON.stringify([...feitas])); } catch (e) {} $('rever').onclick = abreCadeado; if (festa) abreCadeado(); }
   desenhar(); scrollTo({ top: 0, behavior: 'smooth' }); }
 $('jogo').addEventListener('click', e => { const k = e.target.closest('[data-k]'), d = e.target.closest('[data-d]');
+  if (k && f.j === 'c') { if (res && res.certo) return; sel = +k.dataset.k; return desenhar(); }
   if (k) { if (res) { const p = +k.dataset.k >> 1; if (res.lista[p] && res.lista[p].x) foco = p; } if (res && res.certo) return desenhar(); sel = +k.dataset.k; const g = foco, r = res; res = null; desenhar(); if (r) { res = r; foco = g; desenhar(); $('pares').querySelector(`[data-k="${sel}"]`)?.classList.add('at'); } }
-  if (d) { d.dataset.d === 'l' ? (t.fill(''), sel = 0) : d.dataset.d === 'b' ? (t[sel] ? t[sel] = '' : (sel = Math.max(0, sel - 1), t[sel] = '')) : (t[sel] = d.dataset.d, novo = sel, sel = Math.min(sel + 1, (f.m === 3 ? 12 : f.r.length * 2) - 1)); res = null; foco = -1; $('msg').hidden = true; desenhar(); } });
+  if (d) { d.dataset.d === 'l' ? (t.fill(''), sel = 0) : d.dataset.d === 'b' ? (t[sel] ? t[sel] = '' : (sel = Math.max(0, sel - 1), t[sel] = '')) : (t[sel] = d.dataset.d, novo = sel, sel = Math.min(sel + 1, cabe() - 1)); res = null; foco = -1; $('msg').hidden = true; desenhar(); } });
 $('conf').onclick = () => conferir(); $('volta').onclick = inicio; $('fases').onclick = e => { const b = e.target.closest('[data-n]'); if (b) abrir(+b.dataset.n); };
 
 /* ---------- acerto: cada par bate no cadeado; na última letra ele abre ---------- */
 let vez = 0;
-async function abreCadeado() { const eu = ++vez, F = $('fest'), par = C.cifrar(f.r, f.ch), esp = ms => new Promise(r => setTimeout(r, calmo ? ms / 4 : ms));
+async function abreCadeado() { const eu = ++vez, F = $('fest'), c = f.j === 'c', par = c ? [...f.r].map((x, i) => [f.s[i], x]) : C.cifrar(f.r, f.ch), esp = ms => new Promise(r => setTimeout(r, calmo ? ms / 4 : ms));
   F.innerHTML = `<div class="pa" aria-label="${f.r}">${[...f.r].map(x => `<span>${x}</span>`).join('')}</div><div class="cad" aria-hidden="true"><img src="${IMG.fechado}" alt=""><img src="${IMG.aberto}" alt=""></div><div class="cx"></div><p role="status"></p><button class="bt">Continuar</button>`; F.hidden = false; const cad = F.querySelector('.cad'), cx = F.querySelector('.cx'), bt = F.querySelector('.bt'); bt.onclick = () => { vez++; F.hidden = true; }; bt.focus({ preventScroll: true });
-  for (let i = 0; i < par.length; i++) { await esp(i ? 520 : 350); if (eu !== vez) return; cx.innerHTML = tampa(par[i][0]); await esp(330); if (eu !== vez) return; cx.insertAdjacentHTML('beforeend', tampa(par[i][1])); await esp(280); if (eu !== vez) return; F.querySelectorAll('.pa span')[i].classList.add('on'); cad.classList.remove('bate'); void cad.offsetWidth; cad.classList.add('bate'); }
+  for (let i = 0; i < par.length; i++) { await esp(i ? 520 : 350); if (eu !== vez) return; cx.innerHTML = c ? `<b class="sg">${par[i][0]}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>` : tampa(par[i][0]); await esp(330); if (eu !== vez) return; cx.insertAdjacentHTML('beforeend', tampa(par[i][1])); await esp(280); if (eu !== vez) return; F.querySelectorAll('.pa span')[i].classList.add('on'); cad.classList.remove('bate'); void cad.offsetWidth; cad.classList.add('bate'); }
   await esp(420); if (eu !== vez) return; cad.className = 'cad abriu'; cx.innerHTML = '<strong>Abriu!</strong>'; try { navigator.vibrate && navigator.vibrate([40, 60, 90]); } catch (e) {}
-  if (!calmo) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + .2, e = document.createElement('i'); e.className = `tp t${i % 10} voa`; e.style.cssText = `--x:${Math.cos(a) * (38 + i % 3 * 9)}vmax;--y:${Math.sin(a) * (34 + i % 4 * 7)}vmax;--g:${i % 2 ? 300 : -260}deg`; F.insertBefore(e, F.firstChild); setTimeout(() => e.remove(), 1600); }
-  F.querySelector('p').textContent = f.n === 2 ? 'Guarde este código e compare com o da fase 3.' : f.n === 3 ? 'Mesma palavra, outro código. Quem não tem a chave não consegue ler!' : 'Mensagem recebida.'; }
+  if (!calmo) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + .2, e = document.createElement('i'); e.className = `tp t${c ? C.ABC[i * 5 % 26] : i % 10} voa`; e.style.cssText = `--x:${Math.cos(a) * (38 + i % 3 * 9)}vmax;--y:${Math.sin(a) * (34 + i % 4 * 7)}vmax;--g:${i % 2 ? 300 : -260}deg`; F.insertBefore(e, F.firstChild); setTimeout(() => e.remove(), 1600); }
+  F.querySelector('p').textContent = f.fim ? f.fim : f.n === 2 ? 'Guarde este código e compare com o da fase 3.' : f.n === 3 ? 'Mesma palavra, outro código. Quem não tem a chave não consegue ler!' : 'Mensagem recebida.'; }
 
 /* ---------- câmera e foto ---------- */
 function aviso(h, p, img) { $('avi').querySelector('h2').textContent = h; $('avi').querySelector('p').textContent = p; const i = $('avi').querySelector('img'); i.hidden = !img; if (img) i.src = img; $('avi').hidden = false; }
@@ -162,8 +204,8 @@ async function camera() { const V = document.querySelector('#cam video'), av = d
     if (hist.length && hist[0].fase !== r.fase) { hist = []; n = 0; } hist.push(r); n++; if (hist.length > 6) hist.shift();
     // soma as últimas leituras: cada quadro da câmera vota
     const s = r.p.map((_, i) => L.resumo(r.p[i].map((_, j) => hist.reduce((a, h) => a + h.p[i][j], 0) / hist.length)));
-    o.lineWidth = c.width / 130; C.LUGARES.forEach((l, i) => { const d = s[i].d; if (!d) return; const p = L.levar(r.T, l.x, l.y), q = L.levar(r.T, l.x + 14, l.y), R = Math.hypot(q[0] - p[0], q[1] - p[1]); o.strokeStyle = d === '?' ? '#ffb020' : '#20e0c0'; o.beginPath(); o.arc(p[0], p[1], R, 0, 7); o.stroke(); });
-    const cheios = s.filter(z => z.d).length, ruins = s.filter(z => z.d === '?').length; av.textContent = !cheios ? 'Folha encontrada. Coloque as tampinhas!' : ruins ? 'Chegue mais perto e evite sombra' : 'Segure firme…'; const F = C.FASES.find(z => z.n === r.fase), inteira = cheios >= (F.m === 3 ? 2 : F.r.length * 2);
+    o.lineWidth = c.width / 130; C.lugares(C.porN(r.fase)).forEach((l, i) => { const d = s[i].d; if (!d) return; const p = L.levar(r.T, l.x, l.y), q = L.levar(r.T, l.x + 14, l.y), R = Math.hypot(q[0] - p[0], q[1] - p[1]); o.strokeStyle = d === '?' ? '#ffb020' : '#20e0c0'; o.beginPath(); o.arc(p[0], p[1], R, 0, 7); o.stroke(); });
+    const cheios = s.filter(z => z.d).length, ruins = s.filter(z => z.d === '?').length; av.textContent = !cheios ? 'Folha encontrada. Coloque as tampinhas!' : ruins ? 'Chegue mais perto e evite sombra' : 'Segure firme…'; const F = C.porN(r.fase), inteira = cheios >= (F.j === 'c' ? F.r.length : F.m === 3 ? 2 : F.r.length * 2);
     // código inteiro e estável passa logo; incompleto ou com dúvida espera mais, e aí o que não deu para ler vira "?"
     const firme = s.every((z, i) => z.c > .85 && hist.slice(-3).every(h => h.lugares[i].d === z.d)); if (cheios && hist.length >= 5 && (!ruins && (inteira && firme || n >= 14) || n >= 30 && ruins <= 2)) { try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} return mostrar({ fase: r.fase, lugares: s }); } } }
 $('bcam').onclick = $('bcam2').onclick = camera;
@@ -172,7 +214,7 @@ async function foto(src, url) { $('avi').hidden = true; $('lendo').hidden = fals
     if (!r.H) aviso(r.marcas ? 'Faltaram quadrados pretos' : 'Não achei a folha', 'Os quatro quadrados pretos em volta das tampinhas precisam aparecer. Tire de cima, com boa luz.', url); else if (!r.lugares.some(z => z.d)) aviso('Folha sem tampinhas', 'Achei a folha, mas nenhuma tampinha nos lugares.', url); else mostrar(r);
   } catch (e) { aviso('Não consegui abrir a foto', 'Tente outra foto, em JPG ou PNG.'); } $('lendo').hidden = true; }
 for (const i of ['f1', 'f2']) $(i).onchange = e => { const a = e.target.files[0]; e.target.value = ''; if (a) foto(a, URL.createObjectURL(a)); };
-$('ini').addEventListener('click', e => { const b = e.target.closest('[data-ex]'); if (b) foto(0, EXEMPLOS[+b.dataset.ex]); });
+$('ini').addEventListener('click', e => { const b = e.target.closest('[data-ex]'); if (b) foto(0, EXEMPLOS[jogo][+b.dataset.ex]); });
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('fest').hidden) { vez++; $('fest').hidden = true; } else if (!$('avi').hidden) $('avi').hidden = true; else if (!$('cam').hidden) parar(); });
 
 const boot = d => { inicio(); if (d && d.n != null) { abrir(d.n, d.t); sel = d.sel || 0; desenhar(); } };
