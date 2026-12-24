@@ -21,7 +21,7 @@ for i in range(3): P += [jax.random.normal(k[i], (F[i], F[i+1]))*np.sqrt(2/F[i])
 def net(P, x):
     for i in range(3): x = x@P[2*i]+P[2*i+1]; x = jax.nn.relu(x) if i < 2 else x
     return x
-C = np.bincount(Y, minlength=len(N)); W = np.array((C.mean()/np.maximum(C, 1))**.5, np.float32); EP, BS = 260, 128; st = len(Y)//BS; opt = optax.adamw(optax.cosine_onecycle_schedule(EP*st, 4e-3), weight_decay=1e-2); S = opt.init(P)
+C = np.bincount(Y, minlength=len(N)); W = jnp.array((C.mean()/np.maximum(C, 1))**.5, jnp.float32); EP, BS = 260, 128; st = len(Y)//BS; opt = optax.adamw(optax.cosine_onecycle_schedule(EP*st, 4e-3), weight_decay=1e-2); S = opt.init(P)
 @jax.jit
 def passo(P, S, x, y):
     f = lambda P: (optax.softmax_cross_entropy(net(P, x), optax.smooth_labels(jax.nn.one_hot(y, len(N)), .05))*W[y]).mean(); l, g = jax.value_and_grad(f)(P); u, S = opt.update(g, S, P); return optax.apply_updates(P, u), S, l
