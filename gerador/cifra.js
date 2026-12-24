@@ -34,9 +34,9 @@
   const MUNDOS_C = ['Exemplo', 'Roda', 'Chave', 'Contar', 'Detetive'];
   // n: número nas marcas da folha; k: número da fase; ch: a chave; d: frase da folha; da: frase do aplicativo, se for outra
   const CESAR = [
-    { n: 10, k: 0, m: 0, ch: 3, r: 'BOLA', d: 'Assim fica a folha resolvida.', da: 'Ache a letra secreta fora. Leia a original dentro.' },
-    { n: 11, k: 1, m: 1, ch: 2, r: 'SOL', d: 'Ache a letra secreta fora. Leia a original dentro.' },
-    { n: 12, k: 2, m: 1, ch: 3, r: 'GATO', d: 'Decifre a palavra com as tampinhas.', fim: 'Guarde este segredo e compare com o da fase 3.' },
+    { n: 10, k: 0, m: 0, ch: 3, r: 'BOLA', d: 'Assim fica a folha resolvida.', da: 'Gire a roda até a chave 3. Fora está a secreta; dentro, a original.' },
+    { n: 11, k: 1, m: 1, ch: 2, r: 'SOL', d: 'Ache a letra secreta fora. Leia a original dentro.', da: 'Gire a roda até a chave 2. Fora está a secreta; dentro, a original.' },
+    { n: 12, k: 2, m: 1, ch: 3, r: 'GATO', d: 'Decifre a palavra com as tampinhas.', da: 'Gire a roda até a chave 3.', fim: 'Guarde este segredo e compare com o da fase 3.' },
     { n: 13, k: 3, m: 2, ch: 5, r: 'GATO', d: 'A chave mudou e a roda girou.', da: 'Gire a roda até a chave 5.', fim: 'Mesma palavra, outra chave, outro segredo!' },
     { n: 14, k: 4, m: 2, ch: 7, r: 'ESCOLA', d: 'Outra chave, outro segredo.', da: 'Gire a roda até a chave 7.' },
     { n: 15, k: 5, m: 3, ch: 4, r: 'ZEBRA', d: 'Agora sem roda. Antes do A vem o Z.', da: 'Agora sem roda. Conte no alfabeto.' },

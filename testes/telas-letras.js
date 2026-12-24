@@ -5,7 +5,8 @@ const { chromium, devices } = require('playwright'), ok = require('assert'), O =
   await p.goto('file://' + __dirname + '/../index.html'); await p.click('[data-j="c"]'); await p.waitForTimeout(800); await foto('c1');
   await p.click('[data-n="12"]'); await p.waitForTimeout(400); await foto('c2'); await digita('GBTO'); await p.click('#conf'); await p.waitForTimeout(500); ok(/Quase! Na 2ª letra, volte mais uma/.test(await msg()), await msg()); ok(!/GATO/.test(await msg())); await foto('c3');
   await digita('A'); await p.click('#conf'); await p.waitForTimeout(2300); await foto('c4', false); await p.waitForTimeout(3500); await foto('c5', false); ok(await p.isVisible('#fest')); await p.click('#fest .bt'); await p.click('#volta'); ok(await p.locator('.fases .ok').count() === 1);
-  await p.click('[data-n="13"]'); for (let i = 0; i < 5; i++) await p.click('[data-g="1"]'); ok(await p.textContent('.ch b') === '5');
+  await p.click('[data-n="13"]'); ok(await p.textContent('.ch b') === '0'); ok.equal(await p.locator('#rd [fill="#ffd257"]').count(), 0); // a roda não entrega nem a chave nem a letra
+  for (let i = 0; i < 5; i++) await p.click('[data-g="1"]'); ok(await p.textContent('.ch b') === '5');
   // girar com o dedo: um quarto de volta são 6 ou 7 casas
   const q = await p.locator('svg.w').boundingBox(), X = q.x + q.width / 2, Y = q.y + q.height / 2, R = q.width * .44; await p.mouse.move(X, Y - R); await p.mouse.down(); for (let a = 5; a <= 90; a += 5) await p.mouse.move(X + R * Math.sin(a * Math.PI / 180), Y - R * Math.cos(a * Math.PI / 180)); await p.mouse.up(); ok(['11', '12'].includes(await p.textContent('.ch b')), await p.textContent('.ch b')); await p.waitForTimeout(400); await foto('c6'); await p.click('#volta');
   await p.click('[data-n="15"]'); await digita('ZE'); await foto('c7'); await p.click('#volta');
