@@ -1,0 +1,14 @@
+// Folha digital: arrasta tampinhas com o dedo (toque de verdade) e com o mouse: node arrastar.js pasta
+const { chromium, devices } = require('playwright'), ok = require('assert'), O = process.argv[2] + '/';
+(async () => { const b = await chromium.launch(), er = [];
+  for (const [nome, ctx] of [['dedo', { ...devices['Pixel 7'], deviceScaleFactor: 1 }], ['baixo', { ...devices['iPhone SE'], deviceScaleFactor: 1 }], ['mouse', { viewport: { width: 1280, height: 800 } }]]) {
+    const c = await b.newContext(ctx), p = await c.newPage(), cdp = await c.newCDPSession(p); p.on('pageerror', e => er.push(e.message)); await p.goto('file://' + __dirname + '/../index.html'); const toque = !!ctx.hasTouch;
+    const meio = async s => { const q = await p.locator(s).boundingBox(); return [q.x + q.width / 2, q.y + q.height / 2, q.width]; }, est = () => p.evaluate(() => window.__criptampa.estado.t.join('|').replace(/\|+$/, ''));
+    const ev = (t, x, y) => toque ? cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: t === 'touchEnd' ? [] : [{ x, y }] }) : t === 'touchStart' ? p.mouse.move(x, y).then(() => p.mouse.down()) : t === 'touchEnd' ? p.mouse.up() : p.mouse.move(x, y);
+    const arrasta = async (de, para, foto) => { await p.locator('.tec').scrollIntoViewIfNeeded(); let [x, y] = await meio(de), [X, Y, w] = typeof para === 'string' ? await meio(para) : [...para, 0]; if (toque && w) Y += w * .66; await ev('touchStart', x, y); for (let i = 1; i <= 8; i++) await ev('touchMove', x + (X - x) * i / 8, y + (Y - y) * i / 8); if (foto) await p.screenshot({ path: O + foto + '.png' }); await ev('touchEnd'); await p.waitForTimeout(230); ok(await p.locator('.arr').count() === 0); };
+    await p.click('[data-j="c"]'); await p.click('#jogar'); ok(await p.textContent('#fn') === 'Fase 1');
+    await arrasta('.tec [data-d="O"]', '[data-k="1"]', 'g-' + nome); ok.equal(await est(), '|O'); await arrasta('.tec [data-d="L"]', '[data-k="0"]'); await arrasta('.tec [data-d="S"]', '[data-k="2"]'); ok.equal(await est(), 'L|O|S');
+    await arrasta('[data-k="0"]', '[data-k="2"]'); ok.equal(await est(), 'S|O|L', 'troca'); await arrasta('[data-k="1"]', [30, 12]); ok.equal(await est(), 'S||L', 'tirar'); await p.click('.tec [data-d="O"]'); ok.equal(await est(), 'S|O|L', 'toque simples');
+    await p.click('#conf'); await p.waitForSelector('#fest .bt'); ok(await p.textContent('#fest .bt') === 'Próxima fase'); await p.click('#fest .bt'); ok(await p.textContent('#fn') === 'Fase 2'); await p.click('#volta');
+    await p.click('[data-j="p"]'); await p.click('[data-n="1"]'); let k = 0; for (const d of '413326') await arrasta(`.tec [data-d="${d}"]`, `[data-k="${k++}"]`, k === 4 ? 'h-' + nome : ''); await p.click('#conf'); ok(await p.isVisible('#fest'), await est()); await c.close(); console.log(nome, 'ok'); }
+  console.log(er.length ? er : 'arrastar ok'); await b.close(); })();

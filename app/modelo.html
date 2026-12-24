@@ -27,6 +27,7 @@ h2{font:700 clamp(28px,6vw,40px)/1.05 Gabarito,sans-serif;letter-spacing:-.02em}
 .logo{display:block;width:min(86vw,430px)}.logo svg{display:block;width:100%;height:auto}.capa p{font:600 clamp(21px,5.600vw,30px)/1.15 Gabarito;letter-spacing:-.01em;margin-top:14px;text-wrap:balance}.capa p+p{font:400 18px/1.4 Gabarito;letter-spacing:0;color:var(--cz);margin-top:8px}
 .capa>div>img{display:block;width:min(112vw,620px);height:auto;max-width:none;margin:10px -40px 10px;animation:entra .7s both}
 .acoes{display:grid;gap:12px;width:100%;max-width:440px}
+.acoes>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acoes .s{padding:0 10px}
 .corpo{padding:34px 0 60px}
 .mundos{display:grid;gap:16px;margin-top:22px}
 .mundo{border-radius:32px;padding:24px 22px 22px;background:var(--fd);position:relative;overflow:hidden}.mundo>img{position:absolute;right:-12px;top:-14px;width:168px;height:168px}
@@ -66,6 +67,12 @@ h2{font:700 clamp(28px,6vw,40px)/1.05 Gabarito,sans-serif;letter-spacing:-.02em}
 .tec.abc{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px 5px;padding:12px 9px}.tec.abc button:nth-child(n+11){background:none}.tec.abc button:nth-child(n+27){background:#fff}
 #fest .cx .sg{font:800 58px/1 Gabarito;opacity:.75}#fest .cx svg{width:34px;opacity:.75}
 
+/* folha digital: arrastar as tampinhas */
+.fl{background:#fff;border-radius:26px;box-shadow:var(--sob);padding:13px 12px 6px;margin:14px 0}.fl>p{display:flex;align-items:center;gap:8px;color:var(--cz);font-size:16px;line-height:1.2;margin:0 4px}.fl>p svg{width:22px;flex:none;color:var(--col)}.fl .pares,.fl .uns{margin:10px 0 6px}
+.tec [data-d]:not([data-d=b]):not([data-d=l]),.fl button.t{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.arr{position:fixed;left:0;top:0;z-index:9;pointer-events:none;filter:drop-shadow(0 16px 12px rgba(6,33,42,.32));will-change:transform}.arr.vai{transition:transform .16s ease-out,opacity .16s}
+.fl .alvo{outline:4px solid var(--ouro)!important;outline-offset:2px;background:#fff6d9}.fl .saiu0 .tp{opacity:.18}.arrasta,.arrasta *{cursor:grabbing!important}
+
 /* câmera, avisos, acerto */
 #cam{position:fixed;inset:0;background:#04161c;z-index:5}#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#cam .av{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);top:22px;background:rgba(4,22,28,.86);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:13px 20px;font-size:18px;font-weight:600;line-height:1.25;text-align:center}#cam .bt{position:absolute;bottom:26px;left:50%;width:160px;margin-left:-80px;background:#fff;color:var(--ink)}
 #lendo{position:fixed;inset:0;background:rgba(255,255,255,.96);z-index:6;display:grid;place-content:center;justify-items:center;gap:10px;font:700 23px Gabarito}#lendo img{width:170px;height:212px;object-fit:contain;animation:pula .6s ease-in-out infinite alternate}
@@ -83,24 +90,24 @@ h2{font:700 clamp(28px,6vw,40px)/1.05 Gabarito,sans-serif;letter-spacing:-.02em}
 .mundos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}.mundo{padding:32px}.mundo>img{width:220px;height:220px;right:-4px;top:-14px}.mundo>div:first-of-type{min-height:150px;padding-right:190px}.mundo h3{font-size:36px}
 .quem{grid-template-columns:300px minmax(0,1fr);justify-items:start;align-items:center;gap:40px;margin-top:64px}.quem img{width:300px;height:300px}
 .foto{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:40px;padding:44px;margin-top:22px}
-.mesa{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:start}.gr{padding:18px;gap:6px}.gr>*{aspect-ratio:1/.8;font-size:27px}.pares{margin-top:0}.tec{padding:20px 18px;gap:12px}.tec.abc{padding:18px 14px;gap:9px}.rd{padding:18px}.uns{margin-top:0}.fx b{font-size:25px}
+.mesa{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:start}.gr{padding:18px;gap:6px}.gr>*{aspect-ratio:1/.8;font-size:27px}.pares{margin-top:0}.tec{padding:20px 18px;gap:12px}.tec.abc{padding:18px 14px;gap:9px}.rd{padding:18px}.fl{margin-top:0;padding:18px 18px 12px}.fx b{font-size:25px}
 #jogo{padding-bottom:44px}.barra{padding-top:20px}
 #avi{place-items:center}#avi>div{border-radius:32px}}
-@media(min-width:980px){.capa>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);justify-items:start;text-align:left;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:10px;padding:20px 40px 10px;min-height:min(720px,92vh)}.capa>div>*{grid-column:1}.logo{width:100%;max-width:480px;align-self:end}.capa>div>img{grid-column:2;grid-row:1/7;width:108%;align-self:center;margin:0}.acoes{grid-template-columns:1fr 1fr;margin-top:30px;align-self:start}.jg{margin:26px 0 0}.acoes{margin-top:16px!important}.capa .bt{padding:0 12px}}
+@media(min-width:980px){.capa>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);justify-items:start;text-align:left;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:10px;padding:20px 40px 10px;min-height:min(720px,92vh)}.capa>div>*{grid-column:1}.logo{width:100%;max-width:480px;align-self:end}.capa>div>img{grid-column:2;grid-row:1/7;width:108%;align-self:center;margin:0}.acoes{align-self:start}.jg{margin:26px 0 0}.acoes{margin-top:16px!important}.capa .bt{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="ini">
   <header class="capa"><div><h1 class="logo">/*LOGO*/</h1><p>Mensagens secretas com tampinhas</p><p id="sub"></p><img id="heroi" width="1460" height="879" alt="">
   <div class="jg" role="group" aria-label="Escolha o jogo"><button data-j="p">Números</button><button data-j="c">Letras</button></div>
-  <div class="acoes"><button class="bt p" id="bcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg>Ler a folha</button>
-  <label class="bt s">Usar uma foto<input type="file" accept="image/*" id="f1" aria-label="Usar uma foto"></label></div></div></header>
+  <div class="acoes"><button class="bt p" id="jogar">Jogar na tela</button><div><button class="bt s" id="bcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg>Ler a folha</button>
+  <label class="bt s">Usar foto<input type="file" accept="image/*" id="f1" aria-label="Usar uma foto"></label></div></div></div></header>
   <main class="corpo"><div class="eixo"><h2>Escolha uma missão</h2><div class="mundos" id="fases"></div>
   <section class="foto"><div><h2>Sem folha por perto?</h2><p>Veja o leitor trabalhar em uma foto simulada.</p></div><div class="par2" id="ex"></div></section>
   <section class="quem" id="quem"></section></div></main></div>
 <div id="jogo" hidden><main class="eixo"><div class="top"><button id="volta" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mu"></b><span id="mn"></span></div>
   <div class="tit"><h1 id="fn"></h1><strong id="pal"></strong></div><p class="dica" id="di"></p>
   <div id="msg" class="msg" role="status" hidden></div><div id="perg" class="perg" hidden></div>
-  <div class="mesa"><div><div class="gr" id="gr"></div><div class="rd" id="rd" hidden></div></div><div><div class="pares" id="pares"></div><div class="tec" id="tec"></div>
+  <div class="mesa"><div><div class="gr" id="gr"></div><div class="rd" id="rd" hidden></div></div><div><div class="fl"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.500a1.500 1.500 0 0 1 3 0V10l5.500 1.200a2 2 0 0 1 1.500 2.300l-.8 4.500a3 3 0 0 1-3 2.500h-3.400a3 3 0 0 1-2.400-1.200L5.500 14a1.500 1.500 0 0 1 2.300-1.900z"/></svg>Arraste as tampinhas para cá</p><div class="pares" id="pares"></div></div><div class="tec" id="tec"></div>
   <div class="barra"><div><button class="bt p" id="conf">Conferir</button><button class="bt s" id="bcam2">Ler a folha</button></div></div></div></div></main></div>
 <div id="cam" hidden><video playsinline muted></video><canvas></canvas><div class="av" role="status"></div><button class="bt" id="fcam">Fechar</button></div>
 <div id="lendo" hidden><img src="{{fechado}}" alt="">Lendo as tampinhas…</div>
@@ -135,7 +142,8 @@ function inicio() { if (f) jogo = f.j; f = null; $('jogo').hidden = true; $('ini
 document.querySelector('.jg').onclick = e => { const b = e.target.closest('[data-j]'); if (b) { jogo = b.dataset.j; try { history.replaceState(null, '', jogo === 'c' ? '#letras' : '#numeros'); } catch (e) {} inicio(); } };
 const tecla = d => `<button data-d="${d}" aria-label="Tampinha ${d}">${tampa(d)}</button>`, APAGA = '<button data-d="b" aria-label="Apagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h12v14H9l-6-7zM12.500 9.500l5 5m0-5l-5 5"/></svg></button><button data-d="l">Limpar</button>';
 const cabe = () => f.j === 'c' ? f.r.length : f.m === 3 ? 12 : f.r.length * 2; // quantos lugares a fase usa
-function abrir(n, codigo) { f = C.porN(n); t = codigo ? [...codigo] : Array(12).fill(''); sel = Math.max(0, t.indexOf('')); res = null; foco = -1; $('msg').hidden = true; $('ini').hidden = true; $('jogo').hidden = false;
+let lida = false; // true: a jogada veio da câmera ou de uma foto
+function abrir(n, codigo) { lida = !!codigo; f = C.porN(n); t = codigo ? [...codigo] : Array(12).fill(''); sel = Math.max(0, t.indexOf('')); res = null; foco = -1; $('msg').hidden = true; $('ini').hidden = true; $('jogo').hidden = false;
   $('mu').textContent = f.m ? 'Mundo ' + f.m : 'Criptampa'; $('mn').textContent = JOGOS[f.j].mundos[f.m]; $('fn').innerHTML = f.m ? `Fase <b>${f.k}</b>` : 'Exemplo'; $('pal').textContent = f.j === 'c' ? f.s : f.m === 3 ? '?' : f.r; $('pal').style.color = f.j === 'c' ? 'var(--lin)' : ''; $('di').textContent = f.da || (f.m ? f.d : 'Primeiro a linha, depois a coluna.');
   const c = f.j === 'c'; $('gr').hidden = c; $('rd').hidden = !c; $('tec').className = c ? 'tec abc' : 'tec'; $('tec').innerHTML = [...(c ? C.ABC : '1234567890')].map(tecla).join('') + APAGA; if (c) roda();
   const g = $('perg'); g.hidden = !(f.q || f.errado); g.innerHTML = (f.q ? f.q.split(' ').map(p => C.cifrar(p, f.ch)) : f.errado ? [f.errado] : []).map(p => `<div>${p.map(k => `<b><i>${k[0]}</i><u>${k[1]}</u></b>`).join('')}</div>`).join('');
@@ -177,12 +185,32 @@ $('jogo').addEventListener('click', e => { const k = e.target.closest('[data-k]'
   if (k && f.j === 'c') { if (res && res.certo) return; sel = +k.dataset.k; return desenhar(); }
   if (k) { if (res) { const p = +k.dataset.k >> 1; if (res.lista[p] && res.lista[p].x) foco = p; } if (res && res.certo) return desenhar(); sel = +k.dataset.k; const g = foco, r = res; res = null; desenhar(); if (r) { res = r; foco = g; desenhar(); $('pares').querySelector(`[data-k="${sel}"]`)?.classList.add('at'); } }
   if (d) { d.dataset.d === 'l' ? (t.fill(''), sel = 0) : d.dataset.d === 'b' ? (t[sel] ? t[sel] = '' : (sel = Math.max(0, sel - 1), t[sel] = '')) : (t[sel] = d.dataset.d, novo = sel, sel = Math.min(sel + 1, cabe() - 1)); res = null; foco = -1; $('msg').hidden = true; desenhar(); } });
+$('jogar').onclick = () => { const F = JOGOS[jogo].fases.filter(x => x.m); abrir((F.find(x => !feitas.has(x.n)) || F[0]).n); };
+
+/* ---------- arrastar: da bandeja para a folha, de um lugar para outro (trocam) ou para fora (sai) ---------- */
+let mao = null, pulo = false;
+const lugar = (x, y) => { let m = null, d = 1e9; $('pares').querySelectorAll('[data-k]').forEach(b => { const q = b.getBoundingClientRect(), e = Math.hypot(x - q.left - q.width / 2, y - q.top - q.height / 2); if (e < d && e < q.width * .95) { d = e; m = b; } }); return m; };
+function leva(e) { if (!mao || e.pointerId !== mao.id) return; mao.x = e.clientX; mao.y = e.clientY;
+  if (!mao.g) { if (Math.hypot(e.clientX - mao.x0, e.clientY - mao.y0) < 7) return; const q = $('pares').querySelector('[data-k]').getBoundingClientRect().width * 1.2, g = document.createElement('div'); g.className = 'arr'; g.style.width = q + 'px'; g.innerHTML = tampa(mao.d); document.body.append(g); mao.g = g; mao.q = q; document.documentElement.classList.add('arrasta'); if (mao.de >= 0) mao.b.classList.add('saiu0'); try { navigator.vibrate && navigator.vibrate(12); } catch (z) {} anda(); }
+  move(); }
+// no toque, a tampinha fica um pouco acima do dedo para não ser coberta
+function move() { mao.cx = mao.x; mao.cy = mao.y - (mao.toque ? mao.q * .55 : 0); mao.g.style.transform = `translate(${mao.cx - mao.q / 2}px,${mao.cy - mao.q / 2}px)`; const a = lugar(mao.cx, mao.cy); if (a !== mao.a) { mao.a && mao.a.classList.remove('alvo'); a && a.classList.add('alvo'); mao.a = a; } }
+function anda() { if (!mao || !mao.g) return; const v = mao.y < 70 ? -9 : mao.y > innerHeight - 40 ? 9 : 0; if (v) { scrollBy(0, v); move(); } requestAnimationFrame(anda); }
+function solta(e) { if (!mao || e.pointerId !== mao.id) return; const m = mao; mao = null; if (!m.g) return; document.documentElement.classList.remove('arrasta'); pulo = true; setTimeout(() => pulo = false, 60);
+  const a = e.type === 'pointercancel' ? null : m.a, k = a ? +a.dataset.k : -1, some = () => { m.g.classList.add('vai'); m.g.style.opacity = 0; m.g.style.transform += ' scale(.5)'; setTimeout(() => m.g.remove(), 170); };
+  if (e.type === 'pointercancel') { m.g.remove(); return desenhar(); }
+  if (k === m.de) { m.g.remove(); return desenhar(); }
+  if (k < 0) { some(); if (m.de < 0) return desenhar(); t[m.de] = ''; sel = m.de; } else { m.g.remove(); if (m.de >= 0) t[m.de] = t[k]; t[k] = m.d; novo = k; const v = t.findIndex((z, i) => !z && i < cabe()); sel = v < 0 ? k : v; try { navigator.vibrate && navigator.vibrate(18); } catch (z) {} }
+  res = null; foco = -1; $('msg').hidden = true; desenhar(); }
+$('jogo').addEventListener('pointerdown', e => { if (mao || e.button || res && res.certo) return; const b = e.target.closest('.tec [data-d], #pares [data-k].t'); if (!b) return; const de = b.dataset.k ? +b.dataset.k : -1, d = de < 0 ? b.dataset.d : t[de]; if (d === 'b' || d === 'l') return; mao = { id: e.pointerId, b, de, d, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, toque: e.pointerType !== 'mouse', g: null, a: null }; });
+addEventListener('pointermove', leva); addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+$('jogo').addEventListener('click', e => { if (pulo) { pulo = false; e.stopPropagation(); e.preventDefault(); } }, true); $('jogo').addEventListener('dragstart', e => e.preventDefault()); $('jogo').addEventListener('contextmenu', e => { if (e.target.closest('.tec, #pares')) e.preventDefault(); });
 $('conf').onclick = () => conferir(); $('volta').onclick = inicio; $('fases').onclick = e => { const b = e.target.closest('[data-n]'); if (b) abrir(+b.dataset.n); };
 
 /* ---------- acerto: cada par bate no cadeado; na última letra ele abre ---------- */
 let vez = 0;
-async function abreCadeado() { const eu = ++vez, F = $('fest'), c = f.j === 'c', par = c ? [...f.r].map((x, i) => [f.s[i], x]) : C.cifrar(f.r, f.ch), esp = ms => new Promise(r => setTimeout(r, calmo ? ms / 4 : ms));
-  F.innerHTML = `<div class="pa" aria-label="${f.r}">${[...f.r].map(x => `<span>${x}</span>`).join('')}</div><div class="cad" aria-hidden="true"><img src="${IMG.fechado}" alt=""><img src="${IMG.aberto}" alt=""></div><div class="cx"></div><p role="status"></p><button class="bt">Continuar</button>`; F.hidden = false; const cad = F.querySelector('.cad'), cx = F.querySelector('.cx'), bt = F.querySelector('.bt'); bt.onclick = () => { vez++; F.hidden = true; }; bt.focus({ preventScroll: true });
+async function abreCadeado() { const prox = !lida && JOGOS[f.j].fases.find(x => x.k === f.k + 1), eu = ++vez, F = $('fest'), c = f.j === 'c', par = c ? [...f.r].map((x, i) => [f.s[i], x]) : C.cifrar(f.r, f.ch), esp = ms => new Promise(r => setTimeout(r, calmo ? ms / 4 : ms));
+  F.innerHTML = `<div class="pa" aria-label="${f.r}">${[...f.r].map(x => `<span>${x}</span>`).join('')}</div><div class="cad" aria-hidden="true"><img src="${IMG.fechado}" alt=""><img src="${IMG.aberto}" alt=""></div><div class="cx"></div><p role="status"></p><button class="bt">${prox ? 'Próxima fase' : 'Continuar'}</button>`; F.hidden = false; const cad = F.querySelector('.cad'), cx = F.querySelector('.cx'), bt = F.querySelector('.bt'); bt.onclick = () => { vez++; F.hidden = true; if (prox) abrir(prox.n); }; bt.focus({ preventScroll: true });
   for (let i = 0; i < par.length; i++) { await esp(i ? 520 : 350); if (eu !== vez) return; cx.innerHTML = c ? `<b class="sg">${par[i][0]}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>` : tampa(par[i][0]); await esp(330); if (eu !== vez) return; cx.insertAdjacentHTML('beforeend', tampa(par[i][1])); await esp(280); if (eu !== vez) return; F.querySelectorAll('.pa span')[i].classList.add('on'); cad.classList.remove('bate'); void cad.offsetWidth; cad.classList.add('bate'); }
   await esp(420); if (eu !== vez) return; cad.className = 'cad abriu'; cx.innerHTML = '<strong>Abriu!</strong>'; try { navigator.vibrate && navigator.vibrate([40, 60, 90]); } catch (e) {}
   if (!calmo) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + .2, e = document.createElement('i'); e.className = `tp t${c ? C.ABC[i * 5 % 26] : i % 10} voa`; e.style.cssText = `--x:${Math.cos(a) * (38 + i % 3 * 9)}vmax;--y:${Math.sin(a) * (34 + i % 4 * 7)}vmax;--g:${i % 2 ? 300 : -260}deg`; F.insertBefore(e, F.firstChild); setTimeout(() => e.remove(), 1600); }

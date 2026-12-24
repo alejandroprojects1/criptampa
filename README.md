@@ -9,6 +9,10 @@ Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na fol
 
 ## Usar
 
+**Na tela:** abra `index.html`, toque em **Jogar na tela** e arraste as tampinhas até o lugar.
+
+**No papel:**
+
 1. Imprima a apostila em tamanho real (100%).
 2. Cole os adesivos nas tampinhas. A cor da tampinha não importa.
 3. Abra o aplicativo (`index.html`) e toque em **Ler a folha**. Ele reconhece sozinho o jogo e a fase.
@@ -39,7 +43,7 @@ node gerador/apostila-letras.js apostila-letras.pdf previa
 node app/montar.js                   # gera index.html
 node testes/fases.js && node testes/letras.js
 python3 testes/pdf.py PASTA          # confere os PDFs
-node testes/telas.js PASTA && node testes/telas-letras.js PASTA
+node testes/telas.js PASTA && node testes/telas-letras.js PASTA && node testes/arrastar.js PASTA
 ```
 
 Para mudar uma palavra, edite `FASES` (números) ou `CESAR` (letras) em `gerador/cifra.js` e rode os comandos de cima. Nas letras, prefira palavras sem letra repetida: assim basta uma tampinha de cada.
