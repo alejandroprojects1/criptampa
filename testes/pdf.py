@@ -12,8 +12,8 @@ for f in F:assert ''.join(a+b for a,b in zip(f['g'],f['r'])) in g or all(x in g 
 print('gabarito ok')
 # apostila das letras: marcas, palavra secreta em cada folha, e nenhuma folha de fase entrega a resposta
 F=json.loads(subprocess.check_output(['node','-e',f"console.log(JSON.stringify(require('{R}gerador/cifra.js').CESAR))"]));P=R+'apostila-cesar.pdf'
-subprocess.run(['pdftoppm','-r','100','-f','5','-l','11','-png',P,T+'/w'])
+subprocess.run(['pdftoppm','-r','100','-f','6','-l','12','-png',P,T+'/w'])
 for k,f in enumerate(F):
-    p=k+5;n=''.join(subprocess.check_output(['pdftotext','-f',str(p),'-l',str(p),'-raw',P,'-']).decode().split());_,i,_=[*d.detectMarkers(cv2.imread(f'{T}/w-{p:02d}.png'))];ids=sorted(i.ravel().tolist());assert ids==[4*f['n']+q for q in range(4)],ids
+    p=k+6;n=''.join(subprocess.check_output(['pdftotext','-f',str(p),'-l',str(p),'-raw',P,'-']).decode().split());_,i,_=[*d.detectMarkers(cv2.imread(f'{T}/w-{p:02d}.png'))];ids=sorted(i.ravel().tolist());assert ids==[4*f['n']+q for q in range(4)],ids
     assert f['s'] in n and f['r'] not in n and (f['m']!=4 or 'chave?' in n and 'chave'+str(f['ch'])+',' not in n),p
 g=''.join(subprocess.check_output(['pdftotext','-f','13','-l','13','-raw',P,'-']).decode().split());assert all(f['r'] in g and f"Chave{f['ch']}" in g for f in F);print('letras: marcas, segredos e gabarito ok')

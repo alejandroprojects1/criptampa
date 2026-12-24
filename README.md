@@ -62,7 +62,7 @@ Precisa de `bpy` (Blender) e Python 3.13: `sh imagens/tudo.sh PASTA`. O logotipo
 
 Precisa de `jax optax numpy opencv-python-headless pillow fonttools brotli`. Na pasta `TRAB` ficam:
 
-- as folhas: `pdftoppm -r 150 -f 5 -l 11 -png apostila-numeros.pdf TRAB/pg` e `... apostila-cesar.pdf TRAB/pgc`;
+- as folhas: `pdftoppm -r 150 -f 5 -l 11 -png apostila-numeros.pdf TRAB/pg` e `pdftoppm -r 150 -f 6 -l 12 -png apostila-cesar.pdf TRAB/pgc`;
 - `fredoka-700.ttf` e `gabarito-700.ttf`;
 - `node_modules/mnist` (números à mão) e `maos/*.ttf` (fontes de letra de mão).
 

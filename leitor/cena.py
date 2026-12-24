@@ -84,7 +84,7 @@ def topo(ch,r,teste,tipo=None):
     o[...,:3]=np.clip(o[...,:3],0,1);return o,cor
 PG={}
 def pagina(n):
-    if n not in PG:PG[n]=cv2.imread(T+(f'pg-{n+5:02d}.png' if JOGO=='p' else f'pgc-{n-5:02d}.png'))[...,::-1].astype(np.float32)/255
+    if n not in PG:PG[n]=cv2.imread(T+(f'pg-{n+5:02d}.png' if JOGO=='p' else f'pgc-{n-4:02d}.png'))[...,::-1].astype(np.float32)/255
     return PG[n]
 def foto(seed,teste=False,duro=.6,fase=None,codigo=None,tipo=None,tam=None,bom=False):
     """devolve imagem RGB 0..1, homografia folha(mm)->pixel, e o que ha em cada um dos 12 lugares"""
