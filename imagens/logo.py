@@ -1,13 +1,15 @@
-"""Logotipo: Cript + tampinha-cadeado com a letra a + mpa. python3 logo.py -> logo.svg"""
-import math;from fontTools.ttLib import TTFont;from fontTools.pens.svgPathPen import SVGPathPen;from fontTools.pens.transformPen import TransformPen
-f=TTFont('fredoka700.ttf');g=f.getGlyphSet();cm=f.getBestCmap();x=0;o='';XH=f['OS/2'].sxHeight;CH=f['OS/2'].sCapHeight
-def letra(c,x,e=1,dy=0):
-    p=SVGPathPen(g,lambda v:'%g'%round(v));g[cm[ord(c)]].draw(TransformPen(p,(e,0,0,-e,x,dy)));return p.getCommands(),g[cm[ord(c)]].width*e
-for i,c in enumerate('Criptampa'):
-    if i==5:
-        r=XH*.7;cx=x+r+8;cy=-XH/2;n=26;pt=[]
-        for k in range(n*8):t=2*math.pi*k/n/8;q=r+r*.035*math.cos(n*t);pt.append(f'{cx+q*math.cos(t):.0f} {cy+q*math.sin(t):.0f}')
-        s=r*.56;topo=cy-r*1.02;d,w=letra('a',0,.7);from fontTools.pens.boundsPen import BoundsPen;b=BoundsPen(g);g[cm[ord('a')]].draw(b);bx=b.bounds;k=.7;d,_=letra('a',cx-k*(bx[0]+bx[2])/2,k,cy+k*(bx[1]+bx[3])/2)
-        o+=f'<path d="M{cx-s:.0f} {cy-r*.7:.0f}V{topo:.0f}a{s:.0f} {s:.0f} 0 0 1 {2*s:.0f} 0V{cy-r*.7:.0f}" fill="none" stroke="currentColor" stroke-width="{r*.27:.0f}"/><path d="M{"L".join(pt)}z" fill="#0b7d85"/><circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r*.8:.0f}" fill="#fff"/><path d="{d}" fill="#0c1b20"/>';x=cx+r+14;continue
-    d,w=letra(c,x);o+=f'<path d="{d}"/>';x+=w
-T=XH/2+XH*.7*(1.12+.56+.14)+10;open('logo.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-T:.0f} {x:.0f} {T+260:.0f}" fill="currentColor" role="img" aria-label="Criptampa">{o}</svg>');print(x,T,XH,CH)
+"""Logotipo: tampinha vista de cima, com fechadura, e o nome em Sora. Uma cor só. python3 logo.py -> logo.svg"""
+import math,os
+from fontTools.ttLib import TTFont;from fontTools.pens.svgPathPen import SVGPathPen;from fontTools.pens.transformPen import TransformPen
+D=os.path.dirname(os.path.abspath(__file__))+'/';f=TTFont(D+'sora-700.woff2');g=f.getGlyphSet();cm=f.getBestCmap();XH=f['OS/2'].sxHeight
+E=1000/f['head'].unitsPerEm;XH*=E;R=XH*.98;cy=-XH/2;k=R/48
+def tampa(cx,cy,k,n=21,r=48,a=2.6):
+    p=[]
+    for i in range(n*10):t=2*math.pi*i/n/10;q=r-a+a*math.cos(n*t);p.append(f'{cx+k*q*math.sin(t):.1f} {cy-k*q*math.cos(t):.1f}')
+    P=lambda x,y:f'{cx+k*(x-50):.1f} {cy+k*(y-50):.1f}';c=10.5*k
+    return 'M'+'L'.join(p)+f'zM{P(50,31)}a{c:.1f} {c:.1f} 0 0 1 {5.6*k:.1f} {19.4*k:.1f}L{P(59,69)}L{P(41,69)}L{P(44.4,50.4)}A{c:.1f} {c:.1f} 0 0 1 {P(50,31)}z'
+o=f'<path fill-rule="evenodd" d="{tampa(R,cy,k)}"/>';x=2*R+XH*.42
+for c in 'criptampa':
+    p=SVGPathPen(g,lambda v:'%g'%round(v));n=cm[ord(c)];g[n].draw(TransformPen(p,(E,0,0,-E,x,0)));o+=f'<path d="{p.getCommands()}"/>';x+=g[n].width*E-32
+x+=6;open(D+'logo.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {cy-R-4:.0f} {x:.0f} {2*R+8:.0f}" fill="currentColor" role="img" aria-label="Criptampa">{o}</svg>')
+print(round(x),round(2*R+8),'icone:',tampa(16,16,15.6/48,n=16,a=3))

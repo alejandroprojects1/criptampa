@@ -45,6 +45,7 @@ Precisa de Node com `playwright`.
 node gerador/apostila.js apostila-numeros.pdf previa
 node gerador/apostila-letras.js apostila-letras.pdf previa
 node gerador/apostila-maos.js apostila-maos.pdf
+sh app/capas.sh   # miniaturas das capas, para a área de download
 node app/montar.js                   # gera index.html
 node testes/fases.js && node testes/letras.js
 python3 testes/pdf.py PASTA          # confere os PDFs
@@ -55,7 +56,7 @@ Para mudar uma palavra, edite `FASES` (números), `CESAR` (letras) ou `MAOS` (m�
 
 ## Imagens em 3D
 
-Precisa de `bpy` (Blender) e Python 3.13: `sh imagens/tudo.sh PASTA`. O logotipo sai de `imagens/logo.py`.
+Precisa de `bpy` (Blender) e Python 3.13: `sh imagens/tudo.sh PASTA`. O logotipo sai de `imagens/logo.py` (fonte Sora, licença OFL em `imagens/sora-LICENSE.txt`).
 
 ## Treinar o leitor
 

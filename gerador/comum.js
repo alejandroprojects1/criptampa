@@ -20,7 +20,7 @@ b{font-weight:600}.logo{color:${TINTA};flex:none}ul,ol{list-style:none}svg{displ
 .page{width:210mm;height:297mm;padding:13mm 12mm 0;page-break-after:always;position:relative;overflow:hidden;background:#fff}
 .tit{font:800 17mm/1 Gabarito;letter-spacing:-.4mm;margin-bottom:8mm}h2{font:700 7.400mm/1.1 Gabarito;letter-spacing:-.1mm;margin-bottom:4mm}h3{font:700 5.600mm/1.15 Gabarito}.sub{color:${CINZA};font-size:4.900mm}
 .mundo{display:flex;align-items:center;gap:3mm;font-size:5.200mm;line-height:1}.mundo b{background:${LIN};color:#fff;border-radius:2mm;padding:1.700mm 3mm 1.900mm}.mundo span{color:${CINZA}}
-footer{position:absolute;left:28mm;right:28mm;top:281mm;display:flex;align-items:center;justify-content:space-between;color:${CINZA};font-size:4.300mm}footer .logo{height:9mm;margin:-3.500mm 0 -1.600mm}
+footer{position:absolute;left:28mm;right:28mm;top:281mm;display:flex;align-items:center;justify-content:space-between;color:${CINZA};font-size:4.300mm}footer .logo{height:6.400mm}
 .fase{padding-top:11mm}.ftop{display:flex;justify-content:space-between;align-items:flex-start}
 .fase h1{font:800 21mm/.95 Gabarito;letter-spacing:-.7mm;margin:2.600mm 0 1.600mm -.8mm}.fase h1 b{font-weight:800;color:${LIN}}
 .dica{font-size:5.200mm;line-height:6.500mm;color:${CINZA};white-space:nowrap}
@@ -32,7 +32,7 @@ footer{position:absolute;left:28mm;right:28mm;top:281mm;display:flex;align-items
 .zona{position:absolute;left:0;top:0}
 .jogar .tit{margin:5mm 0 7mm;font-size:15mm}.um{display:flex;justify-content:space-between;align-items:center;margin-bottom:7mm}.ex{width:72mm;text-align:center}.ex p{font-size:7mm;color:${CINZA}}.ex strong{display:block;font:800 40mm/1 Gabarito}.ex ul{display:flex;justify-content:center;gap:5mm;margin-top:3mm}.ex li{font-size:5mm;color:${CINZA}}.ex i{display:grid;place-items:center;width:22mm;height:22mm;border-radius:6mm;color:#fff;font:800 15mm/1 Gabarito;margin-bottom:1.500mm}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-bottom:8mm}.passos svg{width:100%;margin-bottom:3mm}.passos p,.mundos p{color:${CINZA};line-height:1.3;margin-top:.8mm}
-.mundos{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}.mundos img{width:36mm;height:36mm;margin:-5mm 0 -3mm -2mm}.cab{display:flex;align-items:flex-end;justify-content:space-between;color:${CINZA};font-size:5.200mm;line-height:1}.cab .logo{height:13mm}
+.mundos{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}.mundos img{width:36mm;height:36mm;margin:-5mm 0 -3mm -2mm}.cab{display:flex;align-items:flex-end;justify-content:space-between;color:${CINZA};font-size:5.200mm;line-height:1}.cab .logo{height:9.500mm}
 .hist{display:flex;gap:8mm;align-items:center;margin-bottom:8mm}.hist img{flex:none;width:46mm;margin:-6mm -2mm -4mm -6mm}.hist h2{margin-bottom:2mm}.hist p{color:${CINZA};font-size:4.700mm}
 .tp{margin-bottom:7mm}.tp li{padding-left:5mm;position:relative;margin-bottom:1.600mm;line-height:1.3}.tp li:before{content:'';position:absolute;left:0;top:2mm;width:2mm;height:2mm;border-radius:50%;background:${LIN}}
 .seis{display:flex;align-items:center;gap:7mm;margin:-1mm 0 8mm}.seis p{font-size:5mm}.seis svg{flex:none}
