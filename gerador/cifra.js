@@ -1,0 +1,48 @@
+// A cifra, a geometria da folha e as fases. Usado pela apostila, pelo aplicativo e pelos testes.
+(function (raiz) {
+  const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const SIMPLES = { l: '123456', c: '123456' };
+  const cifrar = (txt, ch) => [...txt.replace(/ /g, '')].map(x => { const i = LETRAS.indexOf(x); if (i < 0) throw Error('fora da grade: ' + x); return ch.l[Math.floor(i / 6)] + ch.c[i % 6]; });
+  // devolve a letra do par, ou '' se a linha ou a coluna não existe na grade
+  const letra = (par, ch) => { const l = ch.l.indexOf(par[0]), c = ch.c.indexOf(par[1]); return par.length === 2 && l >= 0 && c >= 0 ? LETRAS[l * 6 + c] : ''; };
+  const decifrar = (pares, ch) => pares.map(p => letra(p, ch) || '?').join('');
+
+  // medidas em mm na folha A4
+  const LUGARES = Array.from({ length: 12 }, (_, k) => { const n = k % 6; return { x: 26.9 + n * 29.8 + Math.floor(n / 2) * 3.6, y: k < 6 ? 215 : 252 }; });
+  const MARCA = 10, MARCAS = [[12, 183], [188, 183], [188, 279], [12, 279]]; // canto de cima à esquerda de cada marca, em sentido horário
+
+  // desenho 4 x 4 de cada marca (dicionário aberto ArUco 4x4_250): número = 4 x fase + canto
+  const BITS = 'b5320f9a332d9946549e79cd9e2ec4f2fedacf56f99111a70eb72a0f24b1263e466566006c5e76af868bb02bccd5dd82fe479471ace4a5542123346f441557b29ecff0cb08ae0929187504ff0df61c5a17182a28328c38b224e82eeb2d3f4b64502e5013519455685d415f9768016867612461e96b126fe567df7e1b80a083448ba2937a846c852a859c9c899fa1bb7cbc04b65bbfc8b7abca1fc962d958d3d5cc98c7a0c537e95df925fbbbee2af74d35758aad76170acf064b2dc149d843f44f364fd369e470c77a6eb4eaed4ffce7fea6002500430a880a86026f001c009708370a3109c60b0109fb0b581082182d10781073127412b11af913060c0e0cf104330c9f0ef20efd074c0fa4072f05b50f9107db1ee414391d8015c81f8b15ba1db1208028e922a228532af022f72940214629b92b9c2bb238ca382e300738e73a493a65325d3b88391d3bd3264727802faa2d1425de25532f7734483ca83c41340d34fb369a3de0356a3d093ded3fc43f6c37ce3d5c3d7637b03f173fff48e542684a2d4160495141dd4bdf584f5a485816505d5afa5ab551235b8a591951354c6946c14e0b445f4e594d834d7d47d847735c855e44562b5cbb55c35f6e5feb5d12555e6270621561c26b2063456b5c6b5b780c7acf787f798071e5717479b6'.match(/.{4}/g).map(h => parseInt(h, 16));
+
+  const K1 = { l: '175093', c: '428609' }, K2 = { l: '806274', c: '395170' };
+  const MUNDOS = ['Exemplo', 'Cifrar', 'Chave', 'Decifrar', 'Detetive'];
+  const FASES = [
+    { n: 0, m: 0, ch: SIMPLES, r: 'BOLA', d: 'Assim fica a folha resolvida.' },
+    { n: 1, m: 1, ch: SIMPLES, r: 'SOL', d: 'Primeiro a linha, depois a coluna.' },
+    { n: 2, m: 1, ch: SIMPLES, r: 'TREM', d: 'Cifre a palavra com as tampinhas.' },
+    { n: 3, m: 2, ch: K1, r: 'TREM', d: 'A palavra é a mesma. Olhe os números da grade!' },
+    { n: 4, m: 2, ch: K2, r: 'CHUVA', d: 'Outra chave, outro código.' },
+    { n: 5, m: 3, ch: SIMPLES, r: 'AZUL', q: 'COR DO CEU', d: 'Descubra a pergunta. Responda com tampinhas.' },
+    // o par errado sai como outra letra: NAXIO
+    { n: 6, m: 4, ch: K1, r: 'NAVIO', errado: ['52', '14', '09', '78', '58'], d: 'Um par está errado. Monte o código certo.' },
+  ];
+  // compara as tampinhas (12 textos: '0'..'9', '' vazio, '?' ilegível) com a resposta da fase
+  function avaliar(f, t) {
+    const certo = cifrar(f.r, f.ch), pares = Array.from({ length: 6 }, (_, i) => [t[2 * i] || '', t[2 * i + 1] || '']);
+    let fim = 0; pares.forEach((p, i) => { if (p[0] || p[1]) fim = i + 1; });
+    const lista = pares.slice(0, f.m === 3 ? fim : Math.max(fim, certo.length)).map(([l, c], i) => { const ok = certo[i], p = l + c, x = l.length + c.length === 2 && p.indexOf('?') < 0 ? letra(p, f.ch) : '';
+      const tipo = !l && !c ? (ok ? 'vazio' : 'sobra') : l === '?' || c === '?' ? 'ilegivel' : !ok ? 'sobra' : !l || !c ? 'metade' : p === ok ? 'certo' : l + c === ok[1] + ok[0] ? 'trocado' : !x ? 'fora' : l === ok[0] ? 'coluna' : c === ok[1] ? 'linha' : 'outro';
+      return { l, c, x, tipo }; });
+    const saiu = lista.map(p => p.x || (p.tipo === 'vazio' ? '_' : '?')).join(''), ruim = lista.findIndex(p => p.tipo !== 'certo');
+    return { lista, saiu, certo: ruim < 0 && lista.length === certo.length, ruim, ilegivel: lista.some(p => p.tipo === 'ilegivel') };
+  }
+  // uma frase que ensina, sobre o primeiro par errado
+  function dica(f, a) {
+    const n = ['1º', '2º', '3º', '4º', '5º', '6º']; if (a.certo) return 'Mensagem certa!'; const i = a.ruim; if (i < 0) return f.m === 3 ? 'Ainda falta alguma letra.' : 'Faltam tampinhas.';
+    const p = a.lista[i], alvo = f.m === 3 ? 'da resposta' : 'da letra ' + f.r[i], onde = `No ${n[i]} par`;
+    return { vazio: `Falta o ${n[i]} par.`, metade: `${onde} falta uma tampinha. Cada letra usa duas.`, ilegivel: `Não li o ${n[i]} par. Toque na tampinha com ? ou leia de novo.`, trocado: `${onde}, a ordem está trocada. Primeiro a linha, depois a coluna.`,
+      fora: `${onde}, ${f.ch.l.indexOf(p.l) < 0 ? `não existe a linha ${p.l}` : `não existe a coluna ${p.c}`} nesta grade.`, coluna: `${onde}, a linha está certa. Confira a coluna.`, linha: `${onde}, a coluna está certa. Confira a linha.`, outro: `Confira o ${n[i]} par: procure de novo a linha e a coluna ${alvo}.`, sobra: 'Tem tampinha a mais. Tire o que sobrou.' }[p.tipo];
+  }
+  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, dica, LUGARES, MARCA, MARCAS, BITS, MUNDOS, FASES };
+  if (typeof module !== 'undefined') module.exports = api; else raiz.CIFRA = api;
+})(this);

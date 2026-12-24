@@ -1,0 +1,11 @@
+// Junta tudo em um arquivo só: node montar.js -> ../index.html
+const fs = require('fs'), p = require('path'), R = f => fs.readFileSync(p.join(__dirname, f), 'utf8'), b = f => fs.readFileSync(p.join(__dirname, f)).toString('base64');
+let h = R('modelo.html'); const por = (a, v) => { if (!h.includes(a)) throw Error(a); h = h.replace(a, () => v); };
+por('/*FONTES*/', [400, 600, 700, 800].map(w => `@font-face{font-family:Gabarito;font-weight:${w};src:url(data:font/woff2;base64,${b(`../gerador/fontes/gabarito-${w}.woff2`)}) format('woff2')}`).join('\n') + `\n@font-face{font-family:Fredoka;font-weight:700;src:url(data:font/woff2;base64,${b('../gerador/fontes/fredoka-700.woff2')}) format('woff2')}`);
+const IM = n => 'data:image/webp;base64,' + b(`img/${n}.webp`);
+por('/*IMAGENS*/', Array.from({ length: 10 }, (_, n) => `.t${n}{background-image:url(${IM('tampa' + n)})}`).join('\n') + `\n:root{--aberto:url(${IM('aberto')})}`);
+por('/*LOGO*/', R('../imagens/logo.svg')); for (const n of ['hero', 'tocha', 'fechado']) por(`{{${n}}}`, IM(n));
+por('/*IMG*/{}', JSON.stringify(Object.fromEntries(['fechado', 'aberto', 'm1', 'm2', 'm3', 'm4'].map(n => [n, IM(n)]))));
+por('/*CIFRA*/', R('../gerador/cifra.js')); por('/*LEITOR*/', R('../leitor/leitor.js')); por('/*PESOS*/null', R('../leitor/pesos.json'));
+por('/*EXEMPLOS*/[]', JSON.stringify(['certa', 'erro'].map(n => 'data:image/jpeg;base64,' + b(`exemplo-${n}.jpg`))));
+fs.writeFileSync(p.join(__dirname, '../index.html'), h); console.log((h.length / 1e3).toFixed(0) + ' kB');

@@ -1,0 +1,9 @@
+// Mede o leitor em fotos simuladas: TRAB=... node teste.js [olhares]
+const fs = require('fs'), { execFileSync } = require('child_process'), L = require('./leitor.js'), C = require('../gerador/cifra.js'), T = process.env.TRAB + '/', olh = +process.argv[2] || 5, [parte, de] = (process.env.PARTE || '0/1').split('/').map(Number);
+const temRede = fs.existsSync(__dirname + '/pesos.json'); if (temRede) L.carregar(JSON.parse(fs.readFileSync(__dirname + '/pesos.json')));
+const n = [0, 1, 2].map(() => ({ fotos: 0, folha: 0, faseErrada: 0, inteira: 0, lugares: 0, certos: 0, errados: 0, duvida: 0 })), ruins = []; let ms = 0, erro = 0;
+JSON.parse(fs.readFileSync(T + 'fotos.json')).filter((_, i) => i % de === parte).forEach(f => { const [w, h] = execFileSync('identify', ['-format', '%w %h', f.a]).toString().split(' ').map(Number), im = { width: w, height: h, data: new Uint8ClampedArray(execFileSync('convert', [f.a, '-depth', '8', 'rgba:-'], { maxBuffer: 1e8 })) }, s = n[f.niv]; s.fotos++;
+  const t = Date.now(), r = temRede ? L.ler(im, olh) : L.acharFolha(im); ms += Date.now() - t; if (!r.H) { ruins.push(f.a.split('/').pop() + ' folha não achada, marcas ' + r.marcas + (r.torta ? ' torta' : '')); return; } s.folha++; if (r.fase !== f.fase) s.faseErrada++;
+  for (const l of C.LUGARES) { const a = L.levar(r.H, l.x, l.y), b = L.levar(f.H, l.x, l.y); erro = Math.max(erro, Math.hypot(a[0] - b[0], a[1] - b[1])); }
+  if (!temRede) return; let ok = 1; const err = []; f.cod.forEach((c, i) => { if (c && c[0] === 'x') return; s.lugares++; const e = c || '', d = r.lugares[i].d; if (d === e) s.certos++; else { ok = 0; if (d === '?') s.duvida++; else { s.errados++; err.push(`${i}: '${e}' lido '${d}' ${r.lugares[i].c.toFixed(2)}`); } } }); s.inteira += ok; if (err.length) ruins.push(f.a.split('/').pop() + ' ' + err.join(', ')); });
+console.log(JSON.stringify({ n, ms: Math.round(ms), erro: +erro.toFixed(1), ruins }));

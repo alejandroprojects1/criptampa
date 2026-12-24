@@ -1,0 +1,12 @@
+// Percorre as telas no tamanho de celular e guarda as imagens: node telas.js pasta
+const { chromium, devices } = require('playwright'), ok = require('assert'), O = process.argv[2] + '/';
+(async () => { const b = await chromium.launch(), c = await b.newContext({ ...devices['Pixel 7'], deviceScaleFactor: 1 }), p = await c.newPage(), er = []; p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && er.push(m.text()));
+  await p.goto('file://' + __dirname + '/../index.html'); await p.waitForTimeout(300); await p.screenshot({ path: O + 't1.png', fullPage: true });
+  const digita = async s => { for (const d of s) await p.click(`[data-d="${d}"]`); };
+  await p.click('[data-n="4"]'); await p.waitForTimeout(150); await p.screenshot({ path: O + 't2.png', fullPage: true });
+  await digita('8590252183'); await p.click('#conf'); await p.waitForTimeout(500); await p.screenshot({ path: O + 't3.png', fullPage: true }); ok((await p.textContent('#msg')).includes('ordem está trocada'), await p.textContent('#msg'));
+  await p.click('[data-k="2"]'); await digita('09'); await p.click('#conf'); await p.waitForTimeout(3600); await p.screenshot({ path: O + 't4.png' }); await p.waitForTimeout(5500); await p.screenshot({ path: O + 't5.png' }); ok(await p.isVisible('#fest'));
+  await p.click('#fest .bt'); await p.click('#volta'); ok(await p.locator('.fases .ok').count() === 1); await p.click('[data-n="5"]'); await digita('115243'); await p.click('#conf'); await p.waitForTimeout(400); ok(!(await p.textContent('main:visible')).includes('AZUL')); await p.screenshot({ path: O + 't6.png', fullPage: true }); await digita(''); await p.click('[data-k="6"]'); await digita('26'); await p.click('#conf'); ok(await p.isVisible('#fest')); await p.click('#fest .bt'); await p.click('#volta');
+  await p.click('#bcam'); await p.waitForTimeout(400); await p.screenshot({ path: O + 't7.png' }); await p.click('#favi');
+  for (const w of [320, 360, 1000]) { await p.setViewportSize({ width: w, height: 760 }); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'largura ' + w); await p.click('[data-n="6"]'); ok(!(await p.isVisible('#msg'))); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'fase largura ' + w); if (w === 320) await p.screenshot({ path: O + 't8.png', fullPage: true }); await p.click('#volta'); }
+  console.log(er.length ? er : 'telas ok'); await b.close(); })();
