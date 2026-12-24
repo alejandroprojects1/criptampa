@@ -195,14 +195,14 @@ elif CENA == 'louros':
 elif CENA[0] in 'eds' and len(CENA) == 2:
     q = CENA[1]; costas = CENA[0] == 's' and q in 'MN'; e = mao(q, (0, 0, 0), (0, 0, {'C': 48, 'O': 48}.get(q, -8) if CENA[0] == 's' else -6 if CENA[0] == 'd' else 6), 1, vira=CENA[0] == 'd' , pulseira=CENA[0] == 'e')
     if costas: e.rotation_euler = (rad(180), 0, 0); e.location = (0, 0, 15.5)
-    z = 7.6; olho((0, -60, z+3), (0, 0, z), 112); estudio(5, .8)
+    z = 8.3; olho((0, -60, z+3), (0, 0, z), 82); estudio(5, .8)
 elif CENA == 'herom':
     chao(); t = vazio((0, 3.6, 0), (62, 0, 0)); tabuleiro(t, 5, (2, 1), L='ABCDEFGHIKLMNOPQRSTUVWXYZ'); t.location = (0, 2.6, 4.7)
     mao('3', (-6.9, -.6, 0), (0, 0, 10), .5, pulseira=True); mao('2', (6.9, -.6, 0), (0, 0, -10), .5, vira=True); mascote((2.5, -4.6, 0), (0, 0, 10), 1.0); tampinha((-2.2, -5.6, 0), OURO, 'M', (0, 0, -8), 1.05); olho((-2.6, -29, 11.5), (0, -.6, 4.75), 45); estudio(1.8, .66)
 elif CENA == 'g1':
-    chao(); mao('4', (-1.6, 0, 0), (0, 0, 8), .27, pulseira=True); mao('2', (1.6, 0, 0), (0, 0, -8), .27, vira=True); olho((-1.2, -14, 5), (0, 0, 2.1), 74); estudio(1, .75)
+    chao(); mao('4', (-1.6, 0, 0), (0, 0, 8), .27, pulseira=True); mao('2', (1.6, 0, 0), (0, 0, -8), .27, vira=True); olho((-1.2, -14, 5), (0, 0, 2.1), 63); estudio(1, .75)
 elif CENA == 'g2':
-    chao(); mao('L', (-.3, 0, 0), (0, 0, 6), .3); olho((-1.2, -14, 5), (.2, 0, 2.3), 74); estudio(1, .75)
+    chao(); mao('L', (-.3, 0, 0), (0, 0, 6), .3); olho((-1.2, -14, 5), (.2, 0, 2.3), 63); estudio(1, .75)
 elif CENA == 'g3':
     chao(); mao('3', (-1.5, .3, 0), (0, 0, 8), .26, pulseira=True); chave((-.3, -2, .3), (0, 0, 12), .72); mao('1', (1.7, .3, 0), (0, 0, -8), .26, vira=True); olho((-1.2, -14, 6), (.2, -.2, 1.8), 70); estudio(1, .75)
 elif CENA == 'g4':
