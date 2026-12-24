@@ -43,7 +43,23 @@
     { n: 16, k: 6, m: 4, ch: 6, r: 'MARTE', d: 'Ninguém contou a chave. Pista: é um planeta.', da: 'Gire a roda e ache a chave. Pista: é um planeta.', fim: 'A chave era 6. Você quebrou o segredo sem ela!' },
   ];
   CESAR.forEach(f => { f.j = 'c'; f.s = cesar(f.r, f.ch); });
-  const lugares = f => f.j === 'c' ? LUGARES_C : LUGARES, porN = n => FASES.concat(CESAR).find(f => f.n === n);
+
+  /* ---------- mãos: grade 5 x 5, I e J na mesma casa. Esquerda = linha, direita = coluna. Para decifrar, a letra é feita em Libras ---------- */
+  const G5 = 'ABCDEFGHIKLMNOPQRSTUVWXYZ', D5 = { l: '12345', c: '12345' }, K5 = { l: '31524', c: '25143' };
+  // letras paradas, que a câmera reconhece bem. H, J, K, X e Z têm movimento; F e T só mudam no polegar; P e Q confundem
+  const PARADAS = 'ABCDEGILMNORSUVWY';
+  const cifra5 = (txt, ch) => [...txt].map(x => { const i = G5.indexOf(x === 'J' ? 'I' : x); return ch.l[Math.floor(i / 5)] + ch.c[i % 5]; }), letra5 = (l, c, ch) => { const a = ch.l.indexOf(l), b = ch.c.indexOf(c); return a < 0 || b < 0 ? '' : G5[a * 5 + b]; };
+  const MUNDOS_M = ['Exemplo', 'Cifrar', 'Libras', 'Chave', 'Segredo'];
+  const MAOS = [
+    { n: 21, k: 1, m: 1, modo: 'cifrar', ch: D5, r: 'SOL', d: 'Mostre a linha e a coluna com as mãos.' },
+    { n: 22, k: 2, m: 1, modo: 'cifrar', ch: D5, r: 'AMIGO', d: 'Mão esquerda, linha. Mão direita, coluna.' },
+    { n: 23, k: 3, m: 2, modo: 'decifrar', ch: D5, r: 'LUA', d: 'Leia as mãos e faça a letra em Libras.' },
+    { n: 24, k: 4, m: 2, modo: 'decifrar', ch: D5, r: 'NUVEM', d: 'Ache a letra na grade. Faça em Libras.' },
+    { n: 25, k: 5, m: 3, modo: 'cifrar', ch: K5, r: 'RIO', d: 'Os números mudaram de lugar. Olhe a grade!' },
+    { n: 26, k: 6, m: 4, modo: 'decifrar', ch: K5, r: 'AMOR', d: 'Grade com chave e resposta em Libras.', fim: 'Mensagem secreta entregue sem nenhum som!' },
+  ];
+  MAOS.forEach(f => { f.j = 'm'; f.s = cifra5(f.r, f.ch); });
+  const lugares = f => f.j === 'c' ? LUGARES_C : LUGARES, porN = n => FASES.concat(CESAR, MAOS).find(f => f.n === n);
   function avaliarC(f, t) {
     let fim = 0; for (let i = 0; i < 12; i++) if (t[i]) fim = i + 1;
     const lista = Array.from({ length: Math.max(fim, f.r.length) }, (_, i) => { const x = t[i] || '', ok = f.r[i], dif = x && x !== '?' && ok ? (ABC.indexOf(x) - ABC.indexOf(ok) + 26) % 26 : 0;
@@ -77,6 +93,6 @@
     return { vazio: `Falta o ${n[i]} par.`, metade: `${onde} falta uma tampinha. Cada letra usa duas.`, ilegivel: `Não li o ${n[i]} par. Toque na tampinha com ? ou leia de novo.`, trocado: `${onde}, a ordem está trocada. Primeiro a linha, depois a coluna.`,
       fora: `${onde}, ${f.ch.l.indexOf(p.l) < 0 ? `não existe a linha ${p.l}` : `não existe a coluna ${p.c}`} nesta grade.`, coluna: `${onde}, a linha está certa. Confira a coluna.`, linha: `${onde}, a coluna está certa. Confira a linha.`, outro: `Confira o ${n[i]} par: procure de novo a linha e a coluna ${alvo}.`, sobra: 'Tem tampinha a mais. Tire o que sobrou.' }[p.tipo];
   }
-  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, dica, LUGARES, LUGARES_C, lugares, MARCA, MARCAS, BITS, MUNDOS, FASES, ABC, cesar, MUNDOS_C, CESAR, porN };
+  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, dica, LUGARES, LUGARES_C, lugares, MARCA, MARCAS, BITS, MUNDOS, FASES, ABC, cesar, MUNDOS_C, CESAR, porN, G5, D5, K5, PARADAS, cifra5, letra5, MUNDOS_M, MAOS };
   if (typeof module !== 'undefined') module.exports = api; else raiz.CIFRA = api;
 })(this);

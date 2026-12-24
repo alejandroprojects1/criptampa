@@ -1,5 +1,5 @@
 # Peças e cenas em 3D: python cena.py <cena> <saida.png> <largura> <altura> <amostras>
-# cenas: hero, fechado, aberto, tampa0..tampa9, tampaA..tampaZ, m1 m2 m3 m4, tocha; do jogo das letras: heroc, c1 c2 c3 c4, louros
+# cenas: hero, fechado, aberto, tampa0..tampa9, tampaA..tampaZ, m1 m2 m3 m4, tocha; do jogo das letras: heroc, c1 c2 c3 c4, louros; das mãos: herom, g1 g2 g3 g4, e1..e5 (esquerda com pulseira), d1..d5, sA..sY (Libras)
 import bpy, sys, math, os
 from mathutils import Vector
 CENA, OUT, RW, RH, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
@@ -86,13 +86,13 @@ def mascote(loc, rot=(0, 0, 0), esc=1, aberto=False, cor=LIN, olhar=(0, 0)):
 
 P = 1.62
 def tecla(x, y, t, cor, tinta, z=0, h=.42, pai=None): placa(1.48, 1.48, h, .3, mat(cor, .32, 0, .25), pai, (x, y, z), bv=.09); texto(t, .72, mat(tinta, .4), pai, (x, y, z+h), ex=.012)
-def tabuleiro(pai, n=6, marca=(0, 1), linhas='123456', cols='123456'):
-    L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; w = (n+1)*P+.55; placa(w, w, .5, .75, mat('#0a2a33', .3, 0, .4), pai, (0, 0, 0), bv=.14); o = -n*P/2
+def tabuleiro(pai, n=6, marca=(0, 1), linhas='123456', cols='123456', L='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'):
+    w = (n+1)*P+.55; placa(w, w, .5, .75, mat('#0a2a33', .3, 0, .4), pai, (0, 0, 0), bv=.14); o = -n*P/2
     for i in range(n):
         tecla(o+(i+1)*P, -o, cols[i], LAR, '#ffffff', .42, .42 if i != marca[1] else .62, pai); tecla(o, -o-(i+1)*P, linhas[i], LIN, '#ffffff', .42, .42 if i != marca[0] else .62, pai)
         for j in range(n):
             q = (i, j) == marca; t = i == marca[0] and j < marca[1]; u = j == marca[1] and i < marca[0]
-            tecla(o+(j+1)*P, -o-(i+1)*P, L[i*6+j], OURO if q else '#cdeaec' if i == marca[0] else '#ffdcc8' if j == marca[1] else '#fafaf7', INK, .42, .95 if q else .42, pai)
+            tecla(o+(j+1)*P, -o-(i+1)*P, L[i*n+j], OURO if q else '#cdeaec' if i == marca[0] else '#ffdcc8' if j == marca[1] else '#fafaf7', INK, .42, .95 if q else .42, pai)
 def chave(loc, rot, esc=1, cor=OURO):
     e = vazio(loc, rot, esc); m = mat(cor, .22, .55, .5); tubo([(.95*math.cos(a), .95*math.sin(a), 0) for a in [rad(9*t) for t in range(41)]], .27, m, e); tubo([(.9, 0, 0), (4, 0, 0)], .25, m, e)
     for x, h in ((3.05, .85), (3.75, 1.1)): placa(.42, h, .46, .1, m, e, (x, -h/2, -.23), bv=.05)
@@ -125,6 +125,25 @@ def louros(loc, rot=(0, 0, 0), esc=1):
         for j in range(13):
             a = rad(-90+s*(12+11.6*j)); t = math.degrees(a)+s*90; h = .74-.018*j
             for q, dz in ((-1, .1), (1, .1)): o = esfera(h, m, e, ((R+q*.36)*math.cos(a), (R+q*.36)*math.sin(a), .16+dz), (1, .36, .16)); o.rotation_euler = (rad(q*14), 0, rad(t-s*q*-27))
+    return e
+
+PELE = '#c98d64'
+def mao(qual, loc=(0, 0, 0), rot=(0, 0, 0), esc=.5, vira=False, pulseira=False, cor=PELE):
+    "mão com a palma para -y e os dedos para cima, pulso em z=0. vira: espelha"
+    import numpy as np; from mathutils import Matrix
+    A = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, A+'/maos'); import poses
+    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=A+'/maos/mao-direita.glb'); novos = [o for o in bpy.data.objects if o not in antes]
+    arm = [o for o in novos if o.type == 'ARMATURE'][0]; me = max((o for o in novos if o.type == 'MESH'), key=lambda o: len(o.data.vertices)); H = {b.name: np.array(b.head_local)*100 for b in arm.data.bones}; R0 = {b.name: b.matrix_local.copy() for b in arm.data.bones}; M = poses.pose(H, poses.POSES[qual])
+    for b in arm.pose.bones: m = Matrix(M.get(b.name, np.eye(4)).tolist()); m.translation *= .01; b.matrix = m@R0[b.name]
+    q = me.modifiers.new('w', 'WELD'); q.merge_threshold = .00001; q = me.modifiers.new('s', 'SUBSURF'); q.levels = q.render_levels = 2; bpy.context.view_layer.update(); d = bpy.data.meshes.new_from_object(me.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    k = -1 if vira else 1
+    for v in d.vertices: x, y, z = (me.matrix_world@v.co)*100; v.co = (k*(y+.9), x-3.9, 6.6-z)
+    if vira: d.flip_normals()
+    for p in d.polygons: p.use_smooth = True
+    for o in novos: bpy.data.objects.remove(o)
+    d.materials.clear(); m = mat(cor, .5, 0, 0, .15); e = vazio(loc, rot, esc); novo('mao', d, m, e)
+    if pulseira:
+        o = torno([(1, -.62), (1.08, -.62), (1.13, -.5), (1.13, .5), (1.08, .62), (1, .62)], 96, mat('#0aa3a0', .3, 0, .4), e, loc=(0, -.1, 1.15)); o.scale = (2.72, 2.12, 1)
     return e
 
 def olho(de, para, lente):
@@ -173,6 +192,21 @@ elif CENA == 'c4':
     chao(); tampinha((-.75, .55, 0), '#1f69da', '?', (0, 0, 6), 1.2, adesivo=True); lupa((-.7, .45, 2.1), (6, 0, -42), 1.05); tampinha((-2.4, -2.1, 0), '#f6b40e', 'M', (0, 0, -14), .85); tampinha((2.6, 1.9, 0), '#dd4192', 'A', (0, 0, 14), .85); olho((-1.5, -13, 11.5), (.3, -.1, .8), 70); estudio(1, .75)
 elif CENA == 'louros':
     chao(); louros((0, .2, 0), (0, 0, 0), 1.05); tampinha((0, .2, 0), '#b3202a', 'C', (0, 0, 0), 1.1); olho((-1, -11, 14), (0, 0, .4), 78); estudio(1, .7)
+elif CENA[0] in 'eds' and len(CENA) == 2:
+    q = CENA[1]; costas = CENA[0] == 's' and q in 'MN'; e = mao(q, (0, 0, 0), (0, 0, {'C': 48, 'O': 48}.get(q, -8) if CENA[0] == 's' else -6 if CENA[0] == 'd' else 6), 1, vira=CENA[0] == 'd' , pulseira=CENA[0] == 'e')
+    if costas: e.rotation_euler = (rad(180), 0, 0); e.location = (0, 0, 15.5)
+    z = 7.6; olho((0, -60, z+3), (0, 0, z), 112); estudio(5, .8)
+elif CENA == 'herom':
+    chao(); t = vazio((0, 3.6, 0), (62, 0, 0)); tabuleiro(t, 5, (2, 1), L='ABCDEFGHIKLMNOPQRSTUVWXYZ'); t.location = (0, 2.6, 4.7)
+    mao('3', (-6.9, -.6, 0), (0, 0, 10), .5, pulseira=True); mao('2', (6.9, -.6, 0), (0, 0, -10), .5, vira=True); mascote((2.5, -4.6, 0), (0, 0, 10), 1.0); tampinha((-2.2, -5.6, 0), OURO, 'M', (0, 0, -8), 1.05); olho((-2.6, -29, 11.5), (0, -.6, 4.75), 45); estudio(1.8, .66)
+elif CENA == 'g1':
+    chao(); mao('4', (-1.6, 0, 0), (0, 0, 8), .27, pulseira=True); mao('2', (1.6, 0, 0), (0, 0, -8), .27, vira=True); olho((-1.2, -14, 5), (0, 0, 2.1), 74); estudio(1, .75)
+elif CENA == 'g2':
+    chao(); mao('L', (-.3, 0, 0), (0, 0, 6), .3); olho((-1.2, -14, 5), (.2, 0, 2.3), 74); estudio(1, .75)
+elif CENA == 'g3':
+    chao(); mao('3', (-1.5, .3, 0), (0, 0, 8), .26, pulseira=True); chave((-.3, -2, .3), (0, 0, 12), .72); mao('1', (1.7, .3, 0), (0, 0, -8), .26, vira=True); olho((-1.2, -14, 6), (.2, -.2, 1.8), 70); estudio(1, .75)
+elif CENA == 'g4':
+    chao(); mascote((-1.45, .4, 0), (0, 0, 12), .92, True); mao('V', (1.75, 0, 0), (0, 0, -4), .26); olho((-1.2, -14, 5.5), (.1, 0, 2.5), 70); estudio(1, .75)
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.93, .97, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .55
 S.render.engine = 'CYCLES'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.use_adaptive_sampling = True; S.cycles.max_bounces = 6; S.render.film_transparent = True; S.view_settings.view_transform = 'Standard'
 S.render.resolution_x, S.render.resolution_y = RW, RH; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; S.render.filepath = os.path.abspath(OUT); bpy.ops.render.render(write_still=True)

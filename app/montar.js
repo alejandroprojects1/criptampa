@@ -5,7 +5,7 @@ por('/*FONTES*/', [400, 600, 700, 800].map(w => `@font-face{font-family:Gabarito
 const IM = n => 'data:image/webp;base64,' + b(`img/${n}.webp`);
 por('/*IMAGENS*/', [...'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(n => `.t${n}{background-image:url(${IM('tampa' + n)})}`).join('\n') + `\n:root{--aberto:url(${IM('aberto')})}`);
 por('/*LOGO*/', R('../imagens/logo.svg')); por('{{fechado}}', IM('fechado'));
-por('/*IMG*/{}', JSON.stringify(Object.fromEntries(['fechado', 'aberto', 'hero', 'heroc', 'tocha', 'louros', 'm1', 'm2', 'm3', 'm4', 'c1', 'c2', 'c3', 'c4'].map(n => [n, IM(n)]))));
-por('/*CIFRA*/', R('../gerador/cifra.js')); por('/*LEITOR*/', R('../leitor/leitor.js')); por('/*PESOS*/null', R('../leitor/pesos.json')); por('/*PESOS_LETRAS*/null', R('../leitor/pesos-letras.json'));
+por('/*IMG*/{}', JSON.stringify(Object.fromEntries(['fechado', 'aberto', 'hero', 'heroc', 'tocha', 'louros', 'm1', 'm2', 'm3', 'm4', 'c1', 'c2', 'c3', 'c4', 'herom', 'g1', 'g2', 'g3', 'g4', ...[1, 2, 3, 4, 5].flatMap(n => ['e' + n, 'd' + n]), ...[...require('../gerador/cifra.js').PARADAS].map(x => 's' + x)].map(n => [n, IM(n)]))));
+por('/*CIFRA*/', R('../gerador/cifra.js')); por('/*LEITOR*/', R('../leitor/leitor.js')); por('/*MAOS*/', R('../leitor/maos.js')); por('/*PESOS_MAOS*/null', R('../leitor/pesos-maos.json')); por('/*PESOS*/null', R('../leitor/pesos.json')); por('/*PESOS_LETRAS*/null', R('../leitor/pesos-letras.json'));
 const EX = p => [`exemplo-${p}certa`, `exemplo-${p}erro`].map(n => 'data:image/jpeg;base64,' + b(n + '.jpg')); por('/*EXEMPLOS*/{}', JSON.stringify({ p: EX(''), c: EX('letras-') }));
 fs.writeFileSync(p.join(__dirname, '../index.html'), h); console.log((h.length / 1e3).toFixed(0) + ' kB');
