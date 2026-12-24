@@ -8,7 +8,7 @@ const { chromium } = require('playwright'), C = require('../gerador/cifra.js'), 
   const ok = (c, m) => { console.log((c ? 'ok   ' : 'ERRO ') + m); if (!c) process.exitCode = 1; }, abre = async n => { await p.goto(s.url + '?' + Math.random() + '#maos'); await p.click(`.fases [data-n="${n}"]`); };
   for (const f of C.MAOS.filter(f => !SO || f.k === +SO)) {
     await abre(f.n); if (P) await p.screenshot({ path: `${P}/maos-${f.k}.png`, fullPage: true }); await p.click('[data-m=sem]');
-    for (let i = 0; i < f.r.length; i++) { if (f.modo === 'cifrar') { await p.click(`[data-e="${f.s[i][0]}"]`); await p.click(`[data-r="${f.s[i][1]}"]`); await p.waitForTimeout(450); } else await p.click(`[data-s="${f.r[i]}"]`); if (P && i === 1) await p.screenshot({ path: `${P}/maos-${f.k}-sem.png`, fullPage: true }); }
+    for (let i = 0; i < f.r.length; i++) { if (f.modo === 'cifrar') { await p.click(`[data-e="${f.s[i][0]}"]`); await p.click(`[data-r="${f.s[i][1]}"]`); await p.waitForTimeout(1050); } else { await p.click(`[data-s="${f.r[i]}"]`); await p.waitForTimeout(650); } if (P && i === 1) await p.screenshot({ path: `${P}/maos-${f.k}-sem.png`, fullPage: true }); }
     ok(await p.waitForSelector('#fest:not([hidden])', { timeout: 3000 }).then(() => 1, () => 0), `fase ${f.k} sem câmera`);
     await abre(f.n); await p.click('[data-m=cam]'); await p.waitForSelector('#mvid video', { timeout: 40000 }); const t = [];
     for (let i = 0; i < f.r.length; i++) { const t0 = Date.now(); await p.evaluate(a => poe(a), f.modo === 'cifrar' ? [['e' + f.s[i][0], 0, 320], ['d' + f.s[i][1], 320, 320]] : [['s' + f.r[i], 140, 360]]);

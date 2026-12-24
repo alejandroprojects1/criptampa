@@ -48,7 +48,7 @@ node gerador/apostila-maos.js apostila-maos.pdf
 node app/montar.js                   # gera index.html
 node testes/fases.js && node testes/letras.js
 python3 testes/pdf.py PASTA          # confere os PDFs
-node testes/telas.js PASTA && node testes/telas-letras.js PASTA && node testes/arrastar.js PASTA && node testes/maos.js PASTA
+node testes/telas.js PASTA && node testes/telas-letras.js PASTA && node testes/arrastar.js PASTA && node testes/maos.js PASTA && node testes/mundos.js PASTA && node testes/sinais.js PASTA
 ```
 
 Para mudar uma palavra, edite `FASES` (números), `CESAR` (letras) ou `MAOS` (mãos) em `gerador/cifra.js` e rode os comandos de cima. Nas letras, prefira palavras sem letra repetida: assim basta uma tampinha de cada.

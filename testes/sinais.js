@@ -1,0 +1,10 @@
+// Sinais de certo e errado nos três mundos: node sinais.js pasta
+const { chromium } = require('playwright'), ok = require('assert'), P = process.argv[2];
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 390, height: 844 } }), er = []; p.on('pageerror', e => er.push(e.message)); const U = 'file://' + __dirname + '/../index.html', mk = () => p.$$eval('#pares [data-k]', a => a.map(e => e.querySelector('.mk') ? e.querySelector('.mk').classList[1] : '-').join(' ')), dig = async s => { for (const d of s) await p.click(`.tec [data-d="${d}"]`); }, foto = async n => { await p.waitForTimeout(500); if (P) await p.screenshot({ path: `${P}/s-${n}.png`, fullPage: true }); }, abre = async (h, n) => { await p.goto(U + '?' + Math.random() + h); await p.click(`[data-n="${n}"]`); };
+  await abre('#numeros', 1); await dig('413426'); ok.equal(await mk(), '- - - - - -'); await p.click('#conf'); ok.equal(await mk(), 'ok ok ok no ok ok'); await foto('p');
+  await p.click('[data-k="3"]'); await dig('3'); ok.equal(await mk(), 'ok ok ok - ok ok'); // os outros sinais ficam
+  await p.click('#conf'); ok.equal(await mk(), 'ok ok ok ok ok ok');
+  await abre('#letras', 12); await dig('GBTU'); await p.click('#conf'); ok.equal(await mk(), 'ok no ok no'); await foto('c');
+  await abre('#maos', 21); await p.click('[data-m=sem]'); await p.click('[data-e="4"]'); await p.click('[data-r="2"]'); await p.waitForTimeout(450); ok.equal(await p.locator('.semcam .bem').count(), 1); ok.equal(await p.locator('.semcam .mal').count(), 1); await foto('m'); await p.click('[data-r="3"]'); await p.waitForFunction(() => document.querySelectorAll('#mlets .ja .mk').length === 1);
+  await abre('#maos', 23); await p.click('[data-m=sem]'); await p.click('[data-s="V"]'); ok.equal(await p.locator('.semcam .mal').count(), 1); await foto('l'); await p.click('[data-s="L"]'); await p.waitForFunction(() => document.querySelectorAll('#mlets .ja').length === 1);
+  ok.deepEqual(er, []); console.log('sinais ok'); await b.close(); })();

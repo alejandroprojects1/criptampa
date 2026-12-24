@@ -85,6 +85,8 @@
     const saiu = lista.map(p => p.x || (p.tipo === 'vazio' ? '_' : '?')).join(''), ruim = lista.findIndex(p => p.tipo !== 'certo');
     return { lista, saiu, certo: ruim < 0 && lista.length === certo.length, ruim, ilegivel: lista.some(p => p.tipo === 'ilegivel') };
   }
+  // cada tampinha sozinha: 'ok' no lugar certo, 'no' errada ou sobrando, '' vazia ou que a câmera não leu
+  const marcas = (f, t) => { const certo = f.j === 'c' ? f.r : cifrar(f.r, f.ch).join(''); return Array.from({ length: 12 }, (_, i) => !t[i] || t[i] === '?' ? '' : t[i] === certo[i] ? 'ok' : 'no'); };
   // uma frase que ensina, sobre o primeiro par errado
   function dica(f, a) {
     if (f.j === 'c') return dicaC(f, a);
@@ -93,6 +95,6 @@
     return { vazio: `Falta o ${n[i]} par.`, metade: `${onde} falta uma tampinha. Cada letra usa duas.`, ilegivel: `Não li o ${n[i]} par. Toque na tampinha com ? ou leia de novo.`, trocado: `${onde}, a ordem está trocada. Primeiro a linha, depois a coluna.`,
       fora: `${onde}, ${f.ch.l.indexOf(p.l) < 0 ? `não existe a linha ${p.l}` : `não existe a coluna ${p.c}`} nesta grade.`, coluna: `${onde}, a linha está certa. Confira a coluna.`, linha: `${onde}, a coluna está certa. Confira a linha.`, outro: `Confira o ${n[i]} par: procure de novo a linha e a coluna ${alvo}.`, sobra: 'Tem tampinha a mais. Tire o que sobrou.' }[p.tipo];
   }
-  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, dica, LUGARES, LUGARES_C, lugares, MARCA, MARCAS, BITS, MUNDOS, FASES, ABC, cesar, MUNDOS_C, CESAR, porN, G5, D5, K5, PARADAS, cifra5, letra5, MUNDOS_M, MAOS };
+  const api = { LETRAS, SIMPLES, cifrar, letra, decifrar, avaliar, marcas, dica, LUGARES, LUGARES_C, lugares, MARCA, MARCAS, BITS, MUNDOS, FASES, ABC, cesar, MUNDOS_C, CESAR, porN, G5, D5, K5, PARADAS, cifra5, letra5, MUNDOS_M, MAOS };
   if (typeof module !== 'undefined') module.exports = api; else raiz.CIFRA = api;
 })(this);
