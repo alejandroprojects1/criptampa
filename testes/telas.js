@@ -1,7 +1,7 @@
 // Percorre as telas no tamanho de celular e guarda as imagens: node telas.js pasta
 const { chromium, devices } = require('playwright'), ok = require('assert'), O = process.argv[2] + '/';
 (async () => { const b = await chromium.launch(), c = await b.newContext({ ...devices['Pixel 7'], deviceScaleFactor: 1 }), p = await c.newPage(), er = []; p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && er.push(m.text()));
-  await p.goto('file://' + __dirname + '/../index.html'); await p.waitForTimeout(300); await p.screenshot({ path: O + 't1.png', fullPage: true });
+  await p.goto('file://' + __dirname + '/../index.html'); await p.waitForTimeout(600); await p.screenshot({ path: O + 't0.png', fullPage: true }); await p.click('[data-j="p"]'); await p.waitForTimeout(600); await p.screenshot({ path: O + 't1.png', fullPage: true });
   const digita = async s => { for (const d of s) await p.click(`[data-d="${d}"]`); };
   await p.click('[data-n="4"]'); await p.waitForTimeout(150); await p.screenshot({ path: O + 't2.png', fullPage: true });
   await digita('8590252183'); await p.click('#conf'); await p.waitForTimeout(500); await p.screenshot({ path: O + 't3.png', fullPage: true }); ok((await p.textContent('#msg')).includes('ordem está trocada'), await p.textContent('#msg'));

@@ -32,7 +32,7 @@ function zona(f, pares = []) { const letras = f.m === 3 ? [] : [...f.r], n = f.m
   return o + '</svg>'; }
 
 function fase(f, resolvida) { const nome = f.m ? `Fase <b>${f.n}</b>` : 'Exemplo', sob = f.m === 3 ? 'Decifre e responda' : f.m === 4 ? 'Ache o erro' : 'Cifre a palavra';
-  return `<section class="page fase"><div class="ftop"><div><div class="mundo">${f.m ? `<b>Mundo ${f.m}</b><span>${C.MUNDOS[f.m]}</span>` : '<b>Criptampa</b><span>Mensagens secretas</span>'}</div><h1>${nome}</h1></div>
+  return `<section class="page fase"><div class="ftop"><div><div class="mundo"><b>Mundo Números</b><span>${C.MUNDOS[f.m]}</span></div><h1>${nome}</h1></div>
   <div class="alvo"><span>${sob}</span><strong>${f.m === 3 ? '?' : f.r}</strong></div></div><p class="dica">${f.d}</p>
   <div class="meio">${grade(f.ch, 17.2)}${rascunho(f, resolvida)}</div>
   <div class="pt"><b>${f.m === 3 ? 'Responda aqui' : 'Coloque as tampinhas aqui'}</b><span>da esquerda para a direita ${seta}</span></div>${zona(f, resolvida ? C.cifrar(f.r, f.ch) : [])}
@@ -40,12 +40,12 @@ function fase(f, resolvida) { const nome = f.m ? `Fase <b>${f.n}</b>` : 'Exemplo
 
 /* ---------- como jogar ---------- */
 const BO = C.cifrar('B', C.SIMPLES)[0];
-const jogar = `<section class="page jogar"><div class="cab">${LOGO}<span>Mensagens secretas com tampinhas</span></div><h1 class="tit">Como jogar</h1>
+const jogar = `<section class="page jogar"><div class="cab">${LOGO}<span>Mundo Números</span></div><h1 class="tit">Como jogar</h1>
   <div class="um"><div>${grade(C.SIMPLES, 12.2, BO)}</div><div class="ex"><p>Onde está o</p><strong>B</strong><ul><li><i style="background:${LIN}">1</i>linha</li><li><i style="background:${COL}">2</i>coluna</li></ul></div></div>
   <ol class="passos"><li><svg viewBox="0 0 56 34">${tampa(1, 14.5, 17, TONS[1])}${tampa(2, 42, 17, TONS[4])}</svg><h3>1. Monte</h3><p>Duas tampinhas para cada letra: linha e coluna.</p></li>
   <li><svg viewBox="0 0 56 34"><rect x="17" y="0" width="22" height="34" rx="3.500" fill="${TINTA}"/><rect x="18.600" y="3" width="18.800" height="28" rx="1.200" fill="#fff"/>${tampa(1, 23.400, 17, TONS[1], 4)}${tampa(2, 32.600, 17, TONS[4], 4)}<path d="M20.500 11v-3h3M35.500 11v-3h-3M20.500 23v3h3M35.500 23v3h-3" stroke="${LIN}" stroke-width=".9" fill="none"/></svg><h3>2. Aponte a câmera</h3><p>Olhe de cima, com os quatro quadrados pretos aparecendo.</p></li>
   <li><svg viewBox="0 0 56 34"><image href="${img('aberto')}" x="14" y="0" width="28" height="34"/></svg><h3>3. Abra o cadeado</h3><p>Acertou? O cadeado abre!</p></li></ol>
-  <h2>Quatro mundos</h2><ul class="mundos"><li><img alt="" src="${img('m1')}"><h3>Cifrar</h3><p>Troque letras por números.</p></li><li><img alt="" src="${img('m2')}"><h3>Chave</h3><p>Os números da grade mudam.</p></li><li><img alt="" src="${img('m3')}"><h3>Decifrar</h3><p>Troque números por letras.</p></li><li><img alt="" src="${img('m4')}"><h3>Detetive</h3><p>Descubra o par errado.</p></li></ul></section>`;
+  <h2>Quatro missões</h2><ul class="mundos"><li><img alt="" src="${img('m1')}"><h3>Cifrar</h3><p>Troque letras por números.</p></li><li><img alt="" src="${img('m2')}"><h3>Chave</h3><p>Os números da grade mudam.</p></li><li><img alt="" src="${img('m3')}"><h3>Decifrar</h3><p>Troque números por letras.</p></li><li><img alt="" src="${img('m4')}"><h3>Detetive</h3><p>Descubra o par errado.</p></li></ul></section>`;
 
 /* ---------- professor ---------- */
 const FIG = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], KIT = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9];

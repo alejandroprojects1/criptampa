@@ -2,7 +2,7 @@
 
 Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na folha impressa e a câmera do celular confere. No jogo das mãos, a resposta é feita com os dedos.
 
-| Jogo | Tampinhas | O que se faz | Folhas |
+| Mundo | Tampinhas | O que se faz | Folhas |
 |---|---|---|---|
 | **Números** (cifra de Políbio) | 0 a 9 | cifrar: cada letra vira duas tampinhas, linha e coluna | `apostila-numeros.pdf` |
 | **Letras** (cifra de César) | A a Z | decifrar: a palavra vem em segredo e cada tampinha é uma letra da original | `apostila-letras.pdf` |
@@ -10,7 +10,7 @@ Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na fol
 
 ## Usar
 
-**Na tela:** abra `index.html`, toque em **Jogar na tela** e arraste as tampinhas até o lugar.
+**Na tela:** abra `index.html`, escolha um mundo, toque em **Jogar na tela** e arraste as tampinhas até o lugar.
 
 **No papel:**
 
@@ -18,11 +18,11 @@ Mensagens secretas com tampinhas de garrafa. O estudante monta a resposta na fol
 2. Cole os adesivos nas tampinhas. A cor da tampinha não importa. No jogo das letras, use os adesivos impressos: letra escrita à mão ainda falha.
 3. Abra o aplicativo (`index.html`) e toque em **Ler a folha**. Ele reconhece sozinho o jogo e a fase.
 
-**Com as mãos:** escolha **Mãos**, abra a câmera e fique a mais ou menos um metro. Também dá para jogar sem câmera, tocando nas figuras. Os sinais foram desenhados sem revisão de uma pessoa surda ou intérprete: peça essa conferência antes de usar em aula.
+**Com as mãos:** entre no **Mundo Mãos**, abra a câmera e fique a mais ou menos um metro. Também dá para jogar sem câmera, tocando nas figuras. Os sinais foram desenhados sem revisão de uma pessoa surda ou intérprete: peça essa conferência antes de usar em aula.
 
 A câmera ao vivo só abre em endereço `https`, e o jogo das mãos também precisa da pasta `maos/` ao lado do `index.html`. No GitHub: **Settings → Pages → Deploy from a branch → main → / (root)**. As fotos são lidas no próprio aparelho e não são enviadas.
 
-Para abrir direto no jogo das letras, use `#letras` no fim do endereço; para as mãos, `#maos`.
+Para abrir direto no mundo das letras, use `#letras` no fim do endereço; para os outros mundos, `#numeros` e `#maos`.
 
 ## Arquivos
 
