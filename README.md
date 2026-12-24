@@ -30,7 +30,7 @@ Para abrir direto no mundo das letras, use `#cesar` no fim do endereço; para os
 
 | Pasta ou arquivo | O que é |
 |---|---|
-| `index.html` | o aplicativo inteiro em um arquivo (gerado, não edite) |
+| `index.html` | o aplicativo (gerado, não edite). Usa as figuras de `app/img/` e os dados de `app/dados/`, que ficam ao lado |
 | `maos/` | reconhecedor de mãos (MediaPipe 0.10.14, licença Apache 2.0); roda no aparelho e só abre no jogo das mãos |
 | `gerador/cifra.js` | as três cifras, as fases, as dicas e as medidas da folha |
 | `gerador/apostila.js`, `gerador/apostila-letras.js`, `gerador/apostila-maos.js` | fazem os PDFs. As peças comuns ficam em `comum.js` |
@@ -48,10 +48,12 @@ node gerador/apostila.js apostila-numeros.pdf previa
 node gerador/apostila-letras.js apostila-cesar.pdf previa
 node gerador/apostila-maos.js apostila-maos.pdf
 sh app/capas.sh   # miniaturas das capas, para a área de download
-node app/montar.js                   # gera index.html
+python3 app/pequenas.py              # versões pequenas das figuras grandes
+node app/montar.js                   # gera index.html e app/dados/
+node app/montar.js --unico criptampa.html   # opcional: tudo em um arquivo só, para usar sem internet
 node testes/fases.js && node testes/letras.js
 python3 testes/pdf.py PASTA          # confere os PDFs
-node testes/telas.js PASTA && node testes/telas-letras.js PASTA && node testes/arrastar.js PASTA && node testes/maos.js PASTA && node testes/mundos.js PASTA && node testes/sinais.js PASTA && node testes/sons.js && node testes/palavras.js && node testes/cinquenta.js PASTA
+node testes/telas.js PASTA && node testes/telas-letras.js PASTA && node testes/arrastar.js PASTA && node testes/maos.js PASTA && node testes/mundos.js PASTA && node testes/sinais.js PASTA && node testes/sons.js && node testes/palavras.js && node testes/cinquenta.js PASTA && node testes/defeitos.js
 ```
 
 Para mudar uma palavra, edite `FASES` (números), `CESAR` (letras) ou `MAOS` (mãos) em `gerador/cifra.js` e rode os comandos de cima. Nas letras, prefira palavras sem letra repetida: assim basta uma tampinha de cada.
